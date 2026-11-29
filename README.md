@@ -25,7 +25,7 @@ A consuming app declares its composition in `physal.config.ts`:
 import { definePhysalConfig } from "@physal/framework/config";
 
 export default definePhysalConfig({
-  plugins: ["@physal/framework/plugin-auth", "@physal/framework/plugin-rbac"],
+  plugins: ["@physal/framework/auth-plugin", "@physal/framework/rbac-plugin"],
   localPlugins: "./plugins/*/src/index.ts",
 });
 ```
