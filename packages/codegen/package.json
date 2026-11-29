@@ -1,0 +1,23 @@
+{
+  "name": "@physal/codegen",
+  "version": "0.1.0",
+  "private": false,
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@physal/config": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vitest": "5.1.0"
+  }
+}

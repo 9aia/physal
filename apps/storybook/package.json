@@ -1,0 +1,7 @@
+{
+  "name": "@physal/storybook",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Component catalog for @physal/ui — populated when the UI kit lands.",
+  "type": "module"
+}

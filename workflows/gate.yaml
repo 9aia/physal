@@ -1,0 +1,177 @@
+# workflows/gate.yaml — per-push gate for 9aia/physal.
+#
+# Local composition (no bundle include yet — the 9aia gate family
+# campaign is still ci.sh-based; physal is the first bun/vp repo on
+# the gate.yaml path, so this file IS the campaign).
+#
+# Bupha/the fleet runner invokes:
+#
+#   GATE_REPO="$PWD" GATE_RESULTS="$RDIR/results.jsonl" \
+#     peregrin campaign run workflows/gate.yaml --result "$RDIR/result.json"
+#
+# Verdict: result.json `.conclusion` == "success" (result: rules map
+# gate.pass/gate.fail + failure events).
+#
+# Legs: install → vp check (fmt+lint+typecheck) → vp test →
+# tree-shake probe → cypera check → mimus standard (advisory, never
+# gates — same posture as the handl gates).
+name: gate-physal
+
+result:
+  - event: gate.pass
+    conclusion: success
+  - event: gate.fail
+    conclusion: failure
+  - event: gate.failed
+    conclusion: failure
+  - event: gate.init.failed
+    conclusion: failure
+  - event: gate.run.failed
+    conclusion: failure
+
+capabilities:
+  env:
+    - GATE_REPO
+    - GATE_RESULTS
+    - GATE_MIMUS_BIN
+    - GATE_STANDARD_SPEC
+
+nodes:
+  # --- init: validate inputs, fresh results file --------------------
+  - id: gate.init
+    driver: shell
+    on: [start]
+    emits: [gate.due, gate.init.failed]
+    params:
+      cmd: >-
+        set -u;
+        REPO="${config.gate.repo:-${env("GATE_REPO","")}}";
+        [ -n "$REPO" ] || { echo "gate.repo is required — set GATE_REPO or config.gate.repo to an absolute checkout path"; exit 1; };
+        [ -d "$REPO" ] || { echo "no such directory: $REPO"; exit 1; };
+        RES="${config.gate.results:-${env("GATE_RESULTS","$HOME/.local/share/bupha/gate-results/9aia/physal/results.jsonl")}}";
+        mkdir -p "$(dirname "$RES")";
+        : > "$RES";
+        echo "gate-physal: repo=$REPO results=$RES"
+      timeout: 60
+      emit:
+        "0": gate.due
+        default: gate.init.failed
+
+  # --- run: install + check + test + probes -------------------------
+  - id: gate.run
+    driver: shell
+    on: [gate.due]
+    emits: [gate.done, gate.failed]
+    params:
+      repo: '${config.gate.repo:-${env("GATE_REPO","")}}'
+      results: '${config.gate.results:-${env("GATE_RESULTS","$HOME/.local/share/bupha/gate-results/9aia/physal/results.jsonl")}}'
+      timeout: 1800
+      cmd: |-
+        set -uo pipefail
+        REPO="${params.repo}"
+        RESULTS="${params.results}"
+        START=$(date +%s)
+        cd "$REPO" && REPO="$(pwd)" || { echo "no such directory: ${params.repo}"; exit 1; }
+        rc=0
+        step() { echo "=== gate-physal: $* ==="; }
+
+        step "bun install"
+        bun install --frozen-lockfile || bun install || rc=1
+
+        if [ "$rc" -eq 0 ]; then
+          step "vp check"
+          bunx vp check || rc=1
+        fi
+
+        if [ "$rc" -eq 0 ]; then
+          step "vp test"
+          bunx vp test || rc=1
+        fi
+
+        if [ "$rc" -eq 0 ]; then
+          step "tree-shake probe"
+          # Until plugin packages exist, assert the workspace metadata
+          # contract: every publishable @physal/* package must be
+          # sideEffects-free or tree-shaking cannot do its job.
+          bun -e '
+            import { readdirSync, readFileSync } from "node:fs";
+            const seen = [];
+            for (const group of ["packages", "apps"]) {
+              for (const dir of readdirSync(group)) {
+                const pkgPath = `${group}/${dir}/package.json`;
+                let pkg;
+                try { pkg = JSON.parse(readFileSync(pkgPath, "utf8")); }
+                catch { continue; }
+                if (!pkg.name?.startsWith("@physal/") || pkg.private) continue;
+                seen.push(pkg.name);
+                if (pkg.sideEffects !== false) {
+                  console.error(`${pkg.name}: sideEffects must be false`);
+                  process.exit(1);
+                }
+              }
+            }
+            if (seen.length === 0) { console.error("no publishable @physal/* packages found"); process.exit(1); }
+            console.log(`tree-shake probe: ${seen.length} sideEffects-free packages: ${seen.join(", ")}`);
+          ' || rc=1
+        fi
+
+        if [ "$rc" -eq 0 ] && [ -d docs ]; then
+          step "cypera check"
+          (cd docs && bun run docs:check) || rc=1
+        fi
+
+        if [ -n "${GATE_MIMUS_BIN:-}" ] || command -v mimus >/dev/null 2>&1; then
+          step "mimus standard (advisory)"
+          MIMUS="${GATE_MIMUS_BIN:-mimus}"
+          SPEC="${GATE_STANDARD_SPEC:-}"
+          if [ -n "$SPEC" ]; then
+            "$MIMUS" standard --repo "$REPO" --spec "$SPEC" || echo "mimus standard: violations reported (advisory)"
+          else
+            "$MIMUS" standard --repo "$REPO" || echo "mimus standard: violations reported (advisory)"
+          fi
+        else
+          echo "mimus not found — skipping standard leg"
+        fi
+
+        if [ "$rc" -eq 0 ]; then echo "ci passed"; fi
+        if [ -n "$RESULTS" ]; then
+          esc=$(printf '%s' "$REPO" | sed 's/\\/\\\\/g; s/"/\\"/g')
+          printf '{"family":"shell","repo":"%s","rc":%s,"secs":%s}\n' "$esc" "$rc" "$(( $(date +%s) - START ))" >> "$RESULTS" 2>/dev/null || true
+        fi
+        exit $rc
+      emit:
+        "0": gate.done
+        default: gate.failed
+
+  # --- standard: advisory mimus repo-conformance (never gates) -----
+  - id: gate.standard
+    driver: shell
+    on: [gate.done, gate.failed]
+    emits: [standard.done, standard.failed]
+    params:
+      cmd: >-
+        set -u;
+        echo "gate-standard: mimus leg already ran advisory inside gate.run"
+      timeout: 60
+      emit:
+        "0": standard.done
+        default: standard.failed
+
+  # --- report: terminal verdict from the results record -------------
+  - id: gate.report
+    driver: shell
+    on: [standard.done, standard.failed]
+    emits: [gate.pass, gate.fail]
+    params:
+      cmd: >-
+        set -u;
+        F="${config.gate.results:-${env("GATE_RESULTS","$HOME/.local/share/bupha/gate-results/9aia/physal/results.jsonl")}}";
+        [ -s "$F" ] || { echo "no results record — gate produced nothing"; exit 1; };
+        line=$(tail -n 1 "$F");
+        rc=$(printf '%s' "$line" | sed -n 's/.*"rc":\([0-9][0-9]*\).*/\1/p');
+        echo "gate-physal verdict: $line";
+        [ "${rc:-1}" = "0" ]
+      timeout: 60
+      emit:
+        "0": gate.pass
+        default: gate.fail

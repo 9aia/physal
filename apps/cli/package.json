@@ -1,0 +1,19 @@
+{
+  "name": "@physal/cli",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "physal": "./src/main.ts"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@physal/codegen": "workspace:*",
+    "@physal/config": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "physal",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "bun --cwd apps/web dev",
+    "build": "vp build",
+    "check": "vp check",
+    "lint": "vp lint",
+    "format": "vp fmt",
+    "test": "vp test",
+    "gen": "bun apps/cli/src/main.ts gen",
+    "storybook": "bun --cwd apps/storybook dev"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vite-plus": "1.5.1",
+    "vitest": "5.1.0"
+  },
+  "packageManager": "bun@1.4.4"
+}
