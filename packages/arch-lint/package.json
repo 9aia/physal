@@ -1,0 +1,22 @@
+{
+  "name": "@physal/arch-lint",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Generic architecture lint rules for physal-style plugin/port layouts — oxlint JS plugin (`arch/<rule>`) plus vite-plus lint preset factories (`arch.physal()`, `arch.consumer()`).",
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vite-plus": "1.5.1",
+    "vitest": "5.1.0"
+  }
+}

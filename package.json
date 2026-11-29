@@ -9,6 +9,7 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
+    "./arch-lint": "./packages/arch-lint/src/index.ts",
     "./authz": "./packages/authz/src/index.ts",
     "./codegen": "./packages/codegen/src/index.ts",
     "./config": "./packages/config/src/index.ts",
