@@ -39,7 +39,7 @@ and loads the framework through `@physal/framework/vite` in `vite.config.ts`.
 | `packages/`      | `@physal/*` libraries — kernel, ports, adapters, plugins, UI |
 | `apps/web`       | reference host harness (TanStack Start on Cloudflare)        |
 | `apps/cli`       | `physal` CLI — `physal gen` emits `.physal/*.gen.ts`         |
-| `apps/storybook` | component catalog for `@physal/framework/ui`                           |
+| `apps/storybook` | component catalog for `@physal/framework/ui`                 |
 | `workflows/`     | peregrin gate campaign (`gate.yaml`)                         |
 | `docs/`          | VitePress site worktree (orphan `docs` branch)               |
 | `project/`       | myco ledger worktree (orphan `project` branch)               |
