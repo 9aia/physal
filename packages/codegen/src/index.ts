@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 
 import type { PhysalConfig } from "../../config/src/index.ts";
@@ -57,11 +57,16 @@ function globToRegExp(glob: string): RegExp {
   return new RegExp(`^${esc}$`);
 }
 
+const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "coverage", ".turbo", ".next"]);
+
 function* walk(dir: string, base: string): Generator<string> {
   for (const entry of readdirSync(dir)) {
+    if (SKIP_DIRS.has(entry)) continue;
     const abs = join(dir, entry);
-    if (statSync(abs).isDirectory()) yield* walk(abs, base);
-    else yield relative(base, abs).split("\\").join("/");
+    const st = lstatSync(abs);
+    if (st.isSymbolicLink()) continue;
+    if (st.isDirectory()) yield* walk(abs, base);
+    else if (st.isFile()) yield relative(base, abs).split("\\").join("/");
   }
 }
 
