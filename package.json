@@ -11,6 +11,10 @@
   "exports": {
     "./codegen": "./packages/codegen/src/index.ts",
     "./config": "./packages/config/src/index.ts",
+    "./dsl": "./packages/dsl/src/index.ts",
+    "./json-schema": "./packages/json-schema/src/index.ts",
+    "./seed": "./packages/seed/src/index.ts",
+    "./statemachine": "./packages/statemachine/src/index.ts",
     "./vite": "./packages/vite/src/index.ts"
   },
   "scripts": {
