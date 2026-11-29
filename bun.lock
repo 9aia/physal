@@ -206,6 +206,32 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/auth-plugin": {
+      "name": "@physal/auth-plugin",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "@tanstack/virtual-file-routes": "1.162.0",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/authz": {
       "name": "@physal/authz",
       "version": "0.1.0",
@@ -317,6 +343,30 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/credentials": {
+      "name": "@physal/credentials",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/cron": {
@@ -775,6 +825,31 @@
         "react": "^19.2.0",
       },
     },
+    "packages/jobs": {
+      "name": "@physal/jobs",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/jobs-port": {
       "name": "@physal/jobs-port",
       "version": "0.1.0",
@@ -971,6 +1046,34 @@
       "devDependencies": {
         "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/notifications": {
+      "name": "@physal/notifications",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "@tanstack/virtual-file-routes": "1.162.0",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
         "jsdom": "^31.0.0",
@@ -1340,6 +1443,29 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/sign-in-page": {
+      "name": "@physal/sign-in-page",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/site": {
@@ -2120,6 +2246,8 @@
 
     "@physal/auth-better": ["@physal/auth-better@workspace:packages/auth-better"],
 
+    "@physal/auth-plugin": ["@physal/auth-plugin@workspace:packages/auth-plugin"],
+
     "@physal/authz": ["@physal/authz@workspace:packages/authz"],
 
     "@physal/builder": ["@physal/builder@workspace:packages/builder"],
@@ -2139,6 +2267,8 @@
     "@physal/codegen": ["@physal/codegen@workspace:packages/codegen"],
 
     "@physal/config": ["@physal/config@workspace:packages/config"],
+
+    "@physal/credentials": ["@physal/credentials@workspace:packages/credentials"],
 
     "@physal/cron": ["@physal/cron@workspace:packages/cron"],
 
@@ -2194,6 +2324,8 @@
 
     "@physal/invites": ["@physal/invites@workspace:packages/invites"],
 
+    "@physal/jobs": ["@physal/jobs@workspace:packages/jobs"],
+
     "@physal/jobs-port": ["@physal/jobs-port@workspace:packages/jobs-port"],
 
     "@physal/jobs-transport-redis": ["@physal/jobs-transport-redis@workspace:packages/jobs-transport-redis"],
@@ -2215,6 +2347,8 @@
     "@physal/middleware": ["@physal/middleware@workspace:packages/middleware"],
 
     "@physal/not-found-page": ["@physal/not-found-page@workspace:packages/not-found-page"],
+
+    "@physal/notifications": ["@physal/notifications@workspace:packages/notifications"],
 
     "@physal/notifications-port": ["@physal/notifications-port@workspace:packages/notifications-port"],
 
@@ -2263,6 +2397,8 @@
     "@physal/seed": ["@physal/seed@workspace:packages/seed"],
 
     "@physal/server-fns": ["@physal/server-fns@workspace:packages/server-fns"],
+
+    "@physal/sign-in-page": ["@physal/sign-in-page@workspace:packages/sign-in-page"],
 
     "@physal/site": ["@physal/site@workspace:packages/site"],
 

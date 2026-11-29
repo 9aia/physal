@@ -23,6 +23,7 @@ export * from "../../jobs-port/src/schema.ts";
 export * from "../../kv/src/schema.ts";
 export * from "../../layouts/src/schema.ts";
 export * from "../../machines/src/schema.ts";
+export * from "../../notifications/src/schema.ts";
 export * from "../../orchestrator/src/schema.ts";
 export * from "../../outbox/src/schema.ts";
 export * from "../../pages/src/schema.ts";
