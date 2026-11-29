@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
-import { emitAll } from "@physal/codegen";
-import { loadPhysalConfig } from "@physal/config";
+import { emitAll } from "../../../packages/codegen/src/index.ts";
+import { loadPhysalConfig } from "../../../packages/config/src/index.ts";
 
 /**
  * physal — framework CLI.

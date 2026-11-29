@@ -11,21 +11,17 @@
 # proposal: proposal-0056  # provider wiring: kuda/sturn/myco/cypera markers
 # proposal: proposal-0059  # physal extraction (this repo's charter)
 
-family   = "9aia/physal"
-match    = ["physal"]
+family = "9aia/physal"
+match = ["physal"]
 severity = "fail"
 
-files = [
-]
+files = []
 
-dirs = [
-]
+dirs = []
 
-cover = [
-]
+cover = []
 
-cover_dirs = [
-]
+cover_dirs = []
 
 [providers.sturn]
 

@@ -1,7 +1,7 @@
 import { join, resolve } from "node:path";
 
-import { emitAll } from "@physal/codegen";
-import { loadPhysalConfig, type PhysalConfig } from "@physal/config";
+import { emitAll } from "../../codegen/src/index.ts";
+import { loadPhysalConfig, type PhysalConfig } from "../../config/src/index.ts";
 import type { Plugin, UserConfig } from "vite";
 
 export interface PhysalPluginOptions {
@@ -88,4 +88,4 @@ export function physal(options: PhysalPluginOptions = {}): Plugin[] {
 }
 
 export { loadPhysalConfig };
-export type { PhysalConfig } from "@physal/config";
+export type { PhysalConfig } from "../../config/src/index.ts";

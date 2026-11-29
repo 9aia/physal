@@ -6,8 +6,12 @@
       "name": "physal",
       "devDependencies": {
         "typescript": "^6.0.2",
+        "vite": "^7.0.0",
         "vite-plus": "1.5.1",
         "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "vite": ">=6",
       },
     },
     "apps/cli": {
@@ -15,10 +19,6 @@
       "version": "0.1.0",
       "bin": {
         "physal": "./src/main.ts",
-      },
-      "dependencies": {
-        "@physal/codegen": "workspace:*",
-        "@physal/config": "workspace:*",
       },
       "devDependencies": {
         "typescript": "^6.0.2",
@@ -43,9 +43,6 @@
     "packages/codegen": {
       "name": "@physal/codegen",
       "version": "0.1.0",
-      "dependencies": {
-        "@physal/config": "workspace:*",
-      },
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
@@ -62,10 +59,6 @@
     "packages/vite": {
       "name": "@physal/vite",
       "version": "0.1.0",
-      "dependencies": {
-        "@physal/codegen": "workspace:*",
-        "@physal/config": "workspace:*",
-      },
       "devDependencies": {
         "typescript": "^6.0.2",
         "vite": "^7.0.0",

@@ -1,11 +1,18 @@
 {
-  "name": "physal",
+  "name": "@physal/framework",
+  "version": "0.1.0",
   "private": true,
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./codegen": "./packages/codegen/src/index.ts",
+    "./config": "./packages/config/src/index.ts",
+    "./vite": "./packages/vite/src/index.ts"
+  },
   "scripts": {
     "dev": "bun --cwd apps/web dev",
     "build": "vp build",
@@ -14,12 +21,18 @@
     "format": "vp fmt",
     "test": "vp test",
     "gen": "bun apps/cli/src/main.ts gen",
+    "gen:exports": "bun scripts/gen-exports.mjs --apply",
     "storybook": "bun --cwd apps/storybook dev"
   },
+  "dependencies": {},
   "devDependencies": {
     "typescript": "^6.0.2",
+    "vite": "^7.0.0",
     "vite-plus": "1.5.1",
     "vitest": "5.1.0"
+  },
+  "peerDependencies": {
+    "vite": ">=6"
   },
   "packageManager": "bun@1.4.4"
 }

@@ -9,10 +9,7 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "dependencies": {
-    "@physal/codegen": "workspace:*",
-    "@physal/config": "workspace:*"
-  },
+  "dependencies": {},
   "devDependencies": {
     "typescript": "^6.0.2"
   }

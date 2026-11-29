@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-import type { PhysalConfig } from "@physal/config";
+import type { PhysalConfig } from "../../config/src/index.ts";
 
 import { emitAll, emitPluginsGen } from "./index.ts";
 

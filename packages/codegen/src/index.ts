@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, resolve } from "node:path";
 
-import type { PhysalConfig } from "@physal/config";
+import type { PhysalConfig } from "../../config/src/index.ts";
 
 /**
  * Shared emitters behind `physal gen` and the `@physal/vite` plugin.
