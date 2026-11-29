@@ -24,6 +24,8 @@ tooling that never starts a dev server.
    ls .physal/
    # plugins.gen.ts       — declared plugin specifiers
    # composition.gen.ts   — drivers/theme references
+   # db-schema.gen.ts     — selective drizzle schema aggregate
+   #                        (plugins + schemaPackages only)
    ```
 
 3. Commit or gitignore `.physal/` per your repo's convention — the
