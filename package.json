@@ -50,6 +50,7 @@
     "./email-smtp": "./packages/email-smtp/src/index.ts",
     "./email-smtp/node-connect": "./packages/email-smtp/src/node-connect.ts",
     "./email-stub": "./packages/email-stub/src/index.ts",
+    "./eval-core": "./packages/eval-core/src/index.ts",
     "./i18n": "./packages/i18n/src/index.ts",
     "./i18n/baseline.gen": "./packages/i18n/src/baseline.gen.ts",
     "./jobs-port": "./packages/jobs-port/src/index.ts",
