@@ -8,7 +8,12 @@
 // src/schema.ts modules — add `export * from "../<pkg>/src/schema.ts"`
 // lines here as they land, or let consumers compose their own schema
 // map and pass it to drizzle directly.
+export * from "../../audit/src/schema.ts";
 export * from "../../auth/src/schema.ts";
+export * from "../../document-store/src/schema.ts";
+export * from "../../fonts/src/schema.ts";
+export * from "../../groups/src/schema.ts";
+export * from "../../i18n-plugin/src/schema.ts";
 export * from "../../jobs-port/src/schema.ts";
 export * from "../../orchestrator/src/schema.ts";
 export * from "../../outbox/src/schema.ts";

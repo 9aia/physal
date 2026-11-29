@@ -102,9 +102,7 @@
       "indexes": {
         "account_userId_idx": {
           "name": "account_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -113,12 +111,8 @@
           "name": "account_user_id_user_id_fk",
           "tableFrom": "account",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -292,23 +286,17 @@
       "indexes": {
         "apikey_configId_idx": {
           "name": "apikey_configId_idx",
-          "columns": [
-            "config_id"
-          ],
+          "columns": ["config_id"],
           "isUnique": false
         },
         "apikey_referenceId_idx": {
           "name": "apikey_referenceId_idx",
-          "columns": [
-            "reference_id"
-          ],
+          "columns": ["reference_id"],
           "isUnique": false
         },
         "apikey_key_idx": {
           "name": "apikey_key_idx",
-          "columns": [
-            "key"
-          ],
+          "columns": ["key"],
           "isUnique": false
         }
       },
@@ -380,16 +368,12 @@
       "indexes": {
         "session_token_unique": {
           "name": "session_token_unique",
-          "columns": [
-            "token"
-          ],
+          "columns": ["token"],
           "isUnique": true
         },
         "session_userId_idx": {
           "name": "session_userId_idx",
-          "columns": [
-            "user_id"
-          ],
+          "columns": ["user_id"],
           "isUnique": false
         }
       },
@@ -398,12 +382,8 @@
           "name": "session_user_id_user_id_fk",
           "tableFrom": "session",
           "tableTo": "user",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -477,9 +457,7 @@
       "indexes": {
         "user_email_unique": {
           "name": "user_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
@@ -537,9 +515,7 @@
       "indexes": {
         "verification_identifier_idx": {
           "name": "verification_identifier_idx",
-          "columns": [
-            "identifier"
-          ],
+          "columns": ["identifier"],
           "isUnique": false
         }
       },
@@ -612,10 +588,7 @@
       "indexes": {
         "job_runs_kind_status_idx": {
           "name": "job_runs_kind_status_idx",
-          "columns": [
-            "kind",
-            "status"
-          ],
+          "columns": ["kind", "status"],
           "isUnique": false
         }
       },
@@ -741,10 +714,7 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {
         "orchestration_events_run_id_seq_pk": {
-          "columns": [
-            "run_id",
-            "seq"
-          ],
+          "columns": ["run_id", "seq"],
           "name": "orchestration_events_run_id_seq_pk"
         }
       },
@@ -808,10 +778,7 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {
         "orchestration_node_runs_run_id_seq_pk": {
-          "columns": [
-            "run_id",
-            "seq"
-          ],
+          "columns": ["run_id", "seq"],
           "name": "orchestration_node_runs_run_id_seq_pk"
         }
       },
@@ -896,18 +863,12 @@
       "indexes": {
         "orchestration_runs_def_status_idx": {
           "name": "orchestration_runs_def_status_idx",
-          "columns": [
-            "def_id",
-            "status"
-          ],
+          "columns": ["def_id", "status"],
           "isUnique": false
         },
         "orchestration_runs_tenant_created_idx": {
           "name": "orchestration_runs_tenant_created_idx",
-          "columns": [
-            "tenant_id",
-            "created_at"
-          ],
+          "columns": ["tenant_id", "created_at"],
           "isUnique": false
         }
       },
@@ -1002,10 +963,7 @@
       "indexes": {
         "outbox_pending_idx": {
           "name": "outbox_pending_idx",
-          "columns": [
-            "status",
-            "next_attempt_at"
-          ],
+          "columns": ["status", "next_attempt_at"],
           "isUnique": false
         }
       },
@@ -1173,30 +1131,17 @@
       "indexes": {
         "relation_tuples_object_idx": {
           "name": "relation_tuples_object_idx",
-          "columns": [
-            "object_type",
-            "object_id",
-            "relation"
-          ],
+          "columns": ["object_type", "object_id", "relation"],
           "isUnique": false
         },
         "relation_tuples_subject_idx": {
           "name": "relation_tuples_subject_idx",
-          "columns": [
-            "subject_kind",
-            "subject_id"
-          ],
+          "columns": ["subject_kind", "subject_id"],
           "isUnique": false
         },
         "relation_tuples_natural_idx": {
           "name": "relation_tuples_natural_idx",
-          "columns": [
-            "object_type",
-            "object_id",
-            "relation",
-            "subject_kind",
-            "subject_id"
-          ],
+          "columns": ["object_type", "object_id", "relation", "subject_kind", "subject_id"],
           "isUnique": false
         },
         "relation_tuples_natural_key_idx": {
@@ -1266,9 +1211,7 @@
       "indexes": {
         "roles_name_unique": {
           "name": "roles_name_unique",
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "isUnique": true
         }
       },
@@ -1376,10 +1319,7 @@
       "indexes": {
         "scheduled_jobs_due_idx": {
           "name": "scheduled_jobs_due_idx",
-          "columns": [
-            "status",
-            "next_run_at"
-          ],
+          "columns": ["status", "next_run_at"],
           "isUnique": false
         }
       },

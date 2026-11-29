@@ -1,0 +1,23 @@
+import { LanguageToggle } from "../../ui/react/src/components/language-toggle.tsx";
+import type { ChromeProps } from "../../kernel/src/index.ts";
+
+/**
+ * Locale picker contributed to `app.header.actions`: every value comes
+ * from the host-injected ChromeProps (plugins cannot import the host's
+ * i18n runtime); the menu label falls back to English when the host
+ * doesn't fill `labels.langMenu`.
+ *
+ * The app-shell brand block is contributed by the theme plugin —
+ * brand lives in theme data (`app.header.brand` ← theme.brand).
+ */
+export function SiteLocaleToggle({ locale, locales, localeName, setLocale, labels }: ChromeProps) {
+  return (
+    <LanguageToggle
+      locales={locales}
+      value={locale}
+      onValueChange={setLocale}
+      labels={Object.fromEntries(locales.map((l) => [l, localeName(l)]))}
+      label={labels.langMenu ?? "Language"}
+    />
+  );
+}

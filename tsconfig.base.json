@@ -8,6 +8,21 @@
     "noEmit": true,
     "skipLibCheck": true,
     "strict": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "paths": {
+      "@physal/framework/ui": ["./packages/ui/src/index.ts"],
+      "@physal/framework/ui/react": ["./packages/ui/react/src/index.ts"],
+      "@physal/framework/ui/vue": ["./packages/ui/vue/src/index.ts"],
+      "@physal/framework/ui/components/*": ["./packages/ui/react/src/components/*"],
+      "@physal/framework/ui/lib/*": ["./packages/ui/react/src/lib/*"],
+      "@physal/framework/ui/hooks/*": ["./packages/ui/react/src/hooks/*"],
+      "@physal/framework/ui/styles/globals.css": ["./packages/ui/tailwind/src/globals.css"],
+      "@physal/framework/ui/tailwind/globals.css": ["./packages/ui/tailwind/src/globals.css"],
+      "@physal/framework/ui/tokens.css": ["./packages/ui/tailwind/src/generated/tokens.css"],
+      "@physal/framework/ui/tokens.ts": ["./packages/ui/tailwind/src/generated/tokens.ts"],
+      "@physal/framework/ui/tokens.json": ["./packages/ui/tailwind/tokens/tokens.json"],
+      "@physal/framework/ui/tokens": ["./packages/ui/tailwind/src/generated/tokens.ts"],
+      "@physal/framework/ui/brand/*": ["./packages/ui/brand/assets/*"]
+    }
   }
 }

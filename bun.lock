@@ -63,6 +63,54 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/audience": {
+      "name": "@physal/audience",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/audit": {
+      "name": "@physal/audit",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/auth": {
       "name": "@physal/auth",
       "version": "0.1.0",
@@ -113,6 +161,28 @@
         "react": "^19.2.0",
       },
       "devDependencies": {
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/builder-blocks": {
+      "name": "@physal/builder-blocks",
+      "version": "0.1.0",
+      "dependencies": {
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",
         "@types/react": "^19.2.0",
         "@types/react-dom": "^19.2.0",
@@ -215,6 +285,29 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/dashboard": {
+      "name": "@physal/dashboard",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/db": {
       "name": "@physal/db",
       "version": "0.1.0",
@@ -269,6 +362,33 @@
         "@types/node": "^22.10.2",
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/document-store": {
+      "name": "@physal/document-store",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/driver-framework": {
@@ -335,6 +455,27 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/error-page": {
+      "name": "@physal/error-page",
+      "version": "0.1.0",
+      "dependencies": {
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/eval-core": {
       "name": "@physal/eval-core",
       "version": "0.1.0",
@@ -342,6 +483,82 @@
         "effect": "4.1.2",
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/fonts": {
+      "name": "@physal/fonts",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/forms": {
+      "name": "@physal/forms",
+      "version": "0.1.0",
+      "dependencies": {
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/groups": {
+      "name": "@physal/groups",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/i18n": {
@@ -353,6 +570,33 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/i18n-plugin": {
+      "name": "@physal/i18n-plugin",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "loro-crdt": "1.17.1",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/jobs-port": {
@@ -413,6 +657,49 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/middleware": {
+      "name": "@physal/middleware",
+      "version": "0.1.0",
+      "dependencies": {
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/not-found-page": {
+      "name": "@physal/not-found-page",
+      "version": "0.1.0",
+      "dependencies": {
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/notifications-port": {
@@ -507,6 +794,61 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/platform-header": {
+      "name": "@physal/platform-header",
+      "version": "0.1.0",
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/portal": {
+      "name": "@physal/portal",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/pubsub": {
+      "name": "@physal/pubsub",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/pubsub-port": {
       "name": "@physal/pubsub-port",
       "version": "0.1.0",
@@ -547,6 +889,33 @@
         "better-sqlite3": "^13.0.3",
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/rbac-plugin": {
+      "name": "@physal/rbac-plugin",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/scheduler-do": {
@@ -590,6 +959,26 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/site": {
+      "name": "@physal/site",
+      "version": "0.1.0",
+      "dependencies": {
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
     "packages/statemachine": {
       "name": "@physal/statemachine",
       "version": "0.1.0",
@@ -611,6 +1000,31 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/tenant-plugin": {
+      "name": "@physal/tenant-plugin",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@testing-library/user-event": "^14.6.8",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/ui": {
@@ -702,6 +1116,52 @@
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
+      },
+    },
+    "packages/verify-email": {
+      "name": "@physal/verify-email",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "effect": "4.1.2",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
+      },
+    },
+    "packages/views": {
+      "name": "@physal/views",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+        "lucide-react": "^0.544.0",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@testing-library/dom": "^10.4.2",
+        "@testing-library/react": "^16.3.3",
+        "@types/react": "^19.2.0",
+        "@types/react-dom": "^19.2.0",
+        "jsdom": "^31.0.0",
+        "react-dom": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+      "peerDependencies": {
+        "react": "^19.2.0",
       },
     },
     "packages/vite": {
@@ -1092,6 +1552,10 @@
 
     "@physal/arch-lint": ["@physal/arch-lint@workspace:packages/arch-lint"],
 
+    "@physal/audience": ["@physal/audience@workspace:packages/audience"],
+
+    "@physal/audit": ["@physal/audit@workspace:packages/audit"],
+
     "@physal/auth": ["@physal/auth@workspace:packages/auth"],
 
     "@physal/auth-better": ["@physal/auth-better@workspace:packages/auth-better"],
@@ -1099,6 +1563,8 @@
     "@physal/authz": ["@physal/authz@workspace:packages/authz"],
 
     "@physal/builder": ["@physal/builder@workspace:packages/builder"],
+
+    "@physal/builder-blocks": ["@physal/builder-blocks@workspace:packages/builder-blocks"],
 
     "@physal/calendar": ["@physal/calendar@workspace:packages/calendar"],
 
@@ -1120,6 +1586,8 @@
 
     "@physal/crypto-stub": ["@physal/crypto-stub@workspace:packages/crypto-stub"],
 
+    "@physal/dashboard": ["@physal/dashboard@workspace:packages/dashboard"],
+
     "@physal/db": ["@physal/db@workspace:packages/db"],
 
     "@physal/db-sqlite": ["@physal/db-sqlite@workspace:packages/db-sqlite"],
@@ -1127,6 +1595,8 @@
     "@physal/db-testing": ["@physal/db-testing@workspace:packages/db-testing"],
 
     "@physal/dev-node": ["@physal/dev-node@workspace:packages/dev-node"],
+
+    "@physal/document-store": ["@physal/document-store@workspace:packages/document-store"],
 
     "@physal/driver-framework": ["@physal/driver-framework@workspace:packages/driver-framework"],
 
@@ -1140,9 +1610,19 @@
 
     "@physal/email-stub": ["@physal/email-stub@workspace:packages/email-stub"],
 
+    "@physal/error-page": ["@physal/error-page@workspace:packages/error-page"],
+
     "@physal/eval-core": ["@physal/eval-core@workspace:packages/eval-core"],
 
+    "@physal/fonts": ["@physal/fonts@workspace:packages/fonts"],
+
+    "@physal/forms": ["@physal/forms@workspace:packages/forms"],
+
+    "@physal/groups": ["@physal/groups@workspace:packages/groups"],
+
     "@physal/i18n": ["@physal/i18n@workspace:packages/i18n"],
+
+    "@physal/i18n-plugin": ["@physal/i18n-plugin@workspace:packages/i18n-plugin"],
 
     "@physal/jobs-port": ["@physal/jobs-port@workspace:packages/jobs-port"],
 
@@ -1153,6 +1633,10 @@
     "@physal/kernel": ["@physal/kernel@workspace:packages/kernel"],
 
     "@physal/media": ["@physal/media@workspace:packages/media"],
+
+    "@physal/middleware": ["@physal/middleware@workspace:packages/middleware"],
+
+    "@physal/not-found-page": ["@physal/not-found-page@workspace:packages/not-found-page"],
 
     "@physal/notifications-port": ["@physal/notifications-port@workspace:packages/notifications-port"],
 
@@ -1170,6 +1654,12 @@
 
     "@physal/platform": ["@physal/platform@workspace:packages/platform"],
 
+    "@physal/platform-header": ["@physal/platform-header@workspace:packages/platform-header"],
+
+    "@physal/portal": ["@physal/portal@workspace:packages/portal"],
+
+    "@physal/pubsub": ["@physal/pubsub@workspace:packages/pubsub"],
+
     "@physal/pubsub-port": ["@physal/pubsub-port@workspace:packages/pubsub-port"],
 
     "@physal/pubsub-transport-redis": ["@physal/pubsub-transport-redis@workspace:packages/pubsub-transport-redis"],
@@ -1177,6 +1667,8 @@
     "@physal/queues-port": ["@physal/queues-port@workspace:packages/queues-port"],
 
     "@physal/rbac": ["@physal/rbac@workspace:packages/rbac"],
+
+    "@physal/rbac-plugin": ["@physal/rbac-plugin@workspace:packages/rbac-plugin"],
 
     "@physal/scheduler-do": ["@physal/scheduler-do@workspace:packages/scheduler-do"],
 
@@ -1186,15 +1678,23 @@
 
     "@physal/server-fns": ["@physal/server-fns@workspace:packages/server-fns"],
 
+    "@physal/site": ["@physal/site@workspace:packages/site"],
+
     "@physal/statemachine": ["@physal/statemachine@workspace:packages/statemachine"],
 
     "@physal/storybook": ["@physal/storybook@workspace:apps/storybook"],
 
     "@physal/tenant": ["@physal/tenant@workspace:packages/tenant"],
 
+    "@physal/tenant-plugin": ["@physal/tenant-plugin@workspace:packages/tenant-plugin"],
+
     "@physal/ui": ["@physal/ui@workspace:packages/ui"],
 
     "@physal/vault-keyring": ["@physal/vault-keyring@workspace:packages/vault-keyring"],
+
+    "@physal/verify-email": ["@physal/verify-email@workspace:packages/verify-email"],
+
+    "@physal/views": ["@physal/views@workspace:packages/views"],
 
     "@physal/vite": ["@physal/vite@workspace:packages/vite"],
 
@@ -2321,6 +2821,8 @@
     "log-symbols": ["log-symbols@6.0.0", "", { "dependencies": { "chalk": "^5.3.0", "is-unicode-supported": "^1.3.0" } }, "sha512-i24m8rpwhmPIS4zscNzK6MSEhk0DUWa/8iYQWxhffV8jkI4Phvs3F+quL5xvS0gdQR0FyTCMMH33Y78dDTzzIw=="],
 
     "longest-streak": ["longest-streak@3.1.0", "", {}, "sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g=="],
+
+    "loro-crdt": ["loro-crdt@1.17.1", "", {}, "sha512-83hWRYG6eMMpPezm+yXWlOqCuUsC0BYY1MVCPW9x2zlikgkHhL7GC7Q6JFH+Hjvauyn287Q1MiwTuRW0lUOUag=="],
 
     "lru-cache": ["lru-cache@11.5.4", "", {}, "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw=="],
 
