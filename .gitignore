@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# physal codegen output in consumer repos (emitted by @physal/vite + physal gen)
+.physal/
+
+# Vite/vitest caches
+.vite/
+.vitest-cache/
+
+# Coverage
+coverage/
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Worktrees (orphan branches — git worktree, never committed on main)
+docs/
+project/
+
+# Local env
+.env
+.env.*
+!.env.example
+.vitest/

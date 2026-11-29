@@ -1,0 +1,1 @@
+import{_ as t,o as a,c as o,a3 as r}from"./chunks/framework.o72V1Lew.js";const u=JSON.parse('{"title":"physal","description":"","frontmatter":{},"headers":[],"relativePath":"index.md","filePath":"index.md"}'),n={name:"index.md"};function i(l,e,s,p,h,c){return a(),o("div",null,[...e[0]||(e[0]=[r("",7)])])}const f=t(n,[["render",i]]);export{u as __pageData,f as default};

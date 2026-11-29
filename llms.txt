@@ -1,0 +1,28 @@
+# physal
+
+> plugin-driven application framework — Effect-TS services on Vite
+
+## Table of Contents
+
+### Tutorials
+
+- [Your first physal app](/physal/tutorials/getting-started.md)
+
+### How-to
+
+- [Compose plugins in physal.config.ts](/physal/how-to/compose-plugins.md)
+- [Run codegen with physal gen](/physal/how-to/run-codegen.md)
+- [Add a local plugin](/physal/how-to/add-local-plugin.md)
+- [Extend arch-lint for your repo](/physal/how-to/extend-arch-lint.md)
+
+### Explanation
+
+- [Architecture](/physal/explanation/architecture.md)
+- [Concepts](/physal/explanation/concepts.md)
+- [Boundaries](/physal/explanation/boundaries.md)
+- [Decisions](/physal/explanation/decisions.md)
+
+### Reference
+
+- [Packages](/physal/reference/packages.md)
+

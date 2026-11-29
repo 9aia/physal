@@ -1,0 +1,576 @@
+---
+url: /physal/tutorials/getting-started.md
+---
+# Your first physal app
+
+By the end of this tutorial you will have a minimal app whose plugin
+composition is declared in `physal.config.ts`, built by the
+`physal()` Vite plugin, with generated files emitted under `.physal/`.
+
+## Prerequisites
+
+* [Bun](https://bun.sh) installed
+* The physal repo cloned (or a consumer repo with `@physal/*` deps)
+
+## 1. Declare the composition
+
+Create `physal.config.ts` at your app root:
+
+```ts
+import { definePhysalConfig } from "@physal/framework/config";
+
+export default definePhysalConfig({
+  plugins: ["@physal/framework/plugin-auth"],
+  localPlugins: "./plugins/<name>/src/index.ts",
+});
+```
+
+`plugins` lists the `@physal/*` registry plugins to compose, in
+order. `localPlugins` is a glob for plugins that live in your own
+repo — they join the same registry.
+
+## 2. Load the framework in Vite
+
+```ts
+// vite.config.ts
+import { defineConfig } from "vite";
+import { physal } from "@physal/framework/vite";
+
+export default defineConfig({
+  plugins: [physal()],
+});
+```
+
+`physal()` finds `physal.config.ts`, emits `.physal/*.gen.ts` for the
+other toolchain legs (drizzle-kit, tsc, vitest, jobs worker), and
+serves the composition as `virtual:physal/*` modules at runtime.
+
+## 3. Generate and verify
+
+```bash
+bun run gen        # or: bunx physal gen
+ls .physal/        # plugins.gen.ts, composition.gen.ts
+bun run build      # vite build — virtual modules resolve
+```
+
+You should see `.physal/plugins.gen.ts` listing your declared
+plugins and a clean build.
+
+## What you now know
+
+* `physal.config.ts` is the single source of truth — pure TS, shared
+  by every tool.
+* The plugin list is the tree-shaking boundary: only listed plugins
+  are bundled.
+* Generated files are real (not virtual-only) so non-Vite tools can
+  consume them.
+
+Next: [compose plugins in depth](/how-to/compose-plugins).
+
+---
+
+---
+url: /physal/how-to/compose-plugins.md
+---
+# Compose plugins in physal.config.ts
+
+Goal: declare an ordered plugin set mixing `@physal/*` packages and
+repo-local plugins, and understand how ordering and deps resolve.
+
+## Prerequisites
+
+* A physal app scaffolded per [the tutorial](/tutorials/getting-started)
+
+## Steps
+
+1. List `@physal/*` plugins in `plugins`, in the order they should
+   register. Deps between plugins are declared on the plugins
+   themselves (`requiredDeps`/`optionalDeps`, concern-level ids) —
+   the registry topo-sorts, but listing foundations first keeps the
+   intent readable.
+
+   ```ts
+   export default definePhysalConfig({
+     plugins: [
+       "@physal/framework/plugin-auth",
+       "@physal/framework/plugin-rbac",
+       "@physal/framework/plugin-audit",
+     ],
+   });
+   ```
+
+2. Point `localPlugins` at your own plugin sources:
+
+   ```ts
+   localPlugins: "./plugins/*/src/index.ts",
+   ```
+
+   Each matched module exports a plugin manifest; they join the same
+   registry as the `@physal/*` entries.
+
+3. Run `bun run gen` and inspect `.physal/plugins.gen.ts` — it
+   records the specifiers exactly as declared.
+
+4. Verify: `bun run build` should bundle only the plugins you
+   listed. Check `dist/` — unlisted `@physal/*` packages must not
+   appear.
+
+## Verification
+
+`grep -r "plugin-name" dist/` returns nothing for plugins you did
+not declare.
+
+## Deeper
+
+* [Architecture](/explanation/architecture) — how the registry and
+  composition root work.
+* [Add a local plugin](/how-to/add-local-plugin)
+
+---
+
+---
+url: /physal/how-to/run-codegen.md
+---
+# Run codegen with physal gen
+
+Goal: emit `.physal/*.gen.ts` outside Vite — for CI, editors, and
+tooling that never starts a dev server.
+
+## Prerequisites
+
+* `physal.config.ts` at the app root
+* `@physal/cli` installed (provides the `physal` bin)
+
+## Steps
+
+1. Run the generator:
+
+   ```bash
+   bunx physal gen
+   # or from a different cwd:
+   bunx physal gen --root /path/to/app
+   ```
+
+2. Inspect the output:
+
+   ```bash
+   ls .physal/
+   # plugins.gen.ts       — declared plugin specifiers
+   # composition.gen.ts   — drivers/theme references
+   # db-schema.gen.ts     — selective drizzle schema aggregate
+   #                        (plugins + schemaPackages only)
+   ```
+
+3. Commit or gitignore `.physal/` per your repo's convention — the
+   files are regenerated deterministically, so most repos ignore
+   them; drizzle-kit configs that need a stable path can also read
+   them directly.
+
+## Notes
+
+* `physal gen` and the `@physal/framework/vite` plugin share the same
+  emitters (`@physal/framework/codegen`) — output is identical either way.
+* Schema, i18n, and route-type emitters join this pipeline as the
+  corresponding plugin families land.
+
+## Deeper
+
+* [Reference: packages](/reference/packages)
+
+---
+
+---
+url: /physal/how-to/add-local-plugin.md
+---
+# Add a local plugin
+
+Goal: write a plugin that lives in your app repo (not published as
+`@physal/*`) and have it join the physal registry.
+
+## Prerequisites
+
+* A physal app per [the tutorial](/tutorials/getting-started)
+
+## Steps
+
+1. Create the plugin module under your `localPlugins` glob:
+
+   ```
+   plugins/billing/src/index.ts
+   ```
+
+2. Export a plugin manifest — id, deps, and the contributions
+   (schema/services/routes/nav) the registry consumes:
+
+   ```ts
+   export const plugin = {
+     id: "billing.core",
+     requiredDeps: ["auth.session"],
+     // schema/services/routes contributions land here
+   };
+   ```
+
+3. Ensure `localPlugins` in `physal.config.ts` matches the glob:
+
+   ```ts
+   localPlugins: "./plugins/*/src/index.ts",
+   ```
+
+4. `bun run gen && bun run build` — the plugin's contributions merge
+   into the generated files and the runtime composition.
+
+## Verification
+
+`.physal/plugins.gen.ts` still lists only declared specifiers;
+runtime resolution of local modules happens through the glob —
+check the dev server logs or the composition virtual module for the
+resolved set.
+
+## Deeper
+
+* [Compose plugins](/how-to/compose-plugins)
+* [Architecture](/explanation/architecture#the-registry)
+
+---
+
+---
+url: /physal/how-to/extend-arch-lint.md
+---
+# Extend arch-lint for your repo
+
+Goal: keep physal's generic boundary rules and add consumer-specific
+ones (e.g. "no clinical imports", "apps may import plugins/\*").
+
+## Prerequisites
+
+* `@physal/framework/arch-lint` installed (lands with the arch-lint package;
+  until then the rule set lives in this repo's gate scripts)
+
+## Steps
+
+1. Import the physal preset in your lint config:
+
+   ```ts
+   import { arch } from "@physal/framework/arch-lint";
+
+   export default arch.physal({
+     // consumer overrides, e.g. the composition-root carve-out
+     allow: ["apps/web/**"],
+   });
+   ```
+
+2. Add repo-local rules through the same config — physal ships the
+   generic floor (port/adapter boundaries, no provider literals in
+   domain code, no foreign-org imports); your repo adds its own
+   domain rules on top.
+
+3. Run your check command — violations fail the same way physal's
+   own gate fails.
+
+## Verification
+
+Introduce a deliberate violation (e.g. a port importing an adapter)
+and confirm lint fails; remove it and confirm green.
+
+## Deeper
+
+* [Boundaries](/explanation/boundaries)
+
+---
+
+---
+url: /physal/explanation/architecture.md
+---
+# Architecture
+
+Physal is a framework: a consumer app declares its composition in
+`physal.config.ts`, and the `physal()` Vite plugin turns that
+declaration into a working application — registry, routes, schema,
+i18n, and runtime wiring — with only the listed plugins bundled.
+
+## The mental model
+
+```
+physal.config.ts          consumer's single source of truth
+        │
+        ├─ @physal/framework/vite   dev/build: emit .physal/*.gen.ts +
+        │                 virtual:physal/* runtime modules
+        ├─ physal gen     same emitters, outside Vite (CI, tsc,
+        │                 drizzle-kit, vitest, jobs worker)
+        └─ apps/*         host harnesses (web, cli, storybook)
+```
+
+## Layers
+
+* **Kernel** — app boot, plugin registry, contribution merge.
+  Plugins declare `requiredDeps`/`optionalDeps` on concern-level ids;
+  the registry topo-sorts and instantiates them.
+* **Ports & adapters** (`packages/`) — infra below the plugin
+  system: db, auth, authz, email, jobs, queues, crypto, i18n,
+  observability. Plugins consume ports; adapters bind at the edge
+  (`drivers` in physal.config.ts).
+* **Plugins** (`packages/plugin-*`) — registry citizens contributing
+  schema/services/routes/nav/chrome/pages. Generic only: no product
+  domain, no foreign-org imports.
+* **UI** (`@physal/framework/ui` + `apps/storybook`) — the design system;
+  consumers theme it, they don't fork it.
+* **Codegen** (`@physal/framework/codegen`) — real `.physal/*.gen.ts` files so
+  non-Vite tools (drizzle-kit, tsc, vitest) see the same graph.
+
+## Tree-shaking boundary
+
+`"sideEffects": false` on every publishable package + per-package
+`@physal/*` exports mean importing one plugin never pulls siblings.
+The declared `plugins` list *is* the boundary — unlisted packages
+are never resolved.
+
+## Where it sits
+
+Physal is the **process/interface** layer of the 9aia stack: it turns
+a config into a running app. It sits above tamias (distribution)
+and below product repos (domains) — see `projects.yaml`.
+
+---
+
+---
+url: /physal/explanation/concepts.md
+---
+# Concepts
+
+Domain vocabulary used across physal docs and code.
+
+* **physal.config.ts** — the consumer's composition file: plugin
+  list, local-plugin glob, drivers, theme, outDir. Pure TS, shared
+  by every toolchain leg.
+* **Plugin** — a registry citizen identified by a concern-level id
+  (`auth.session`, `patients.services`). Contributes schema,
+  services, routes, nav, chrome, or pages; declares
+  `requiredDeps`/`optionalDeps` on other plugin ids.
+* **Port** — an Effect service interface for infrastructure (db,
+  email, jobs). Domain code depends on the port, never the adapter.
+* **Adapter** — the edge implementation of a port (sqlite, smtp,
+  redis). Bound via `drivers` in physal.config.ts.
+* **Driver** — the app's adapter composition module: which concrete
+  implementations back which ports.
+* **Registry** — the runtime plugin graph: topo-sorted plugin
+  instances plus their merged contributions.
+* **Composition root** — the generated module that builds the app
+  from the registry (`.physal/composition.gen.ts` +
+  `virtual:physal/*`).
+* **physal()** — the Vite plugin factory from `@physal/framework/vite`.
+* **physal gen** — the CLI verb that runs the same emitters as the
+  Vite plugin outside a dev server.
+* **.physal/** — the generated-file directory (`plugins.gen.ts`,
+  `composition.gen.ts`, later schema/i18n/route emitters).
+
+---
+
+---
+url: /physal/explanation/boundaries.md
+---
+# Boundaries
+
+What physal owns — and what it deliberately doesn't.
+
+## Owns
+
+* Kernel, plugin registry, contribution merge.
+* Generic infra ports and adapters (db, auth, email, jobs, i18n,
+  observability, crypto…).
+* Generic plugins — anything not tied to a product domain.
+* `@physal/framework/ui` and its storybook.
+* Codegen (`physal gen`, `.physal/*.gen.ts`) and the `physal()`
+  Vite plugin.
+* Host harnesses (`apps/web`, `apps/cli`, `apps/storybook`).
+* `@physal/framework/arch-lint` — the generic boundary ruleset.
+
+## Doesn't own
+
+* **Product domains** — clinical templates, tenant data, eval
+  datasets, brand tokens. Those live in the consuming repo.
+* **Foreign-org code** — physal never imports `@ktbhealth/*` or any
+  consumer package; arch-lint + the gate's grep enforce zero-leak.
+* **Deployment** — hosts deploy their own apps; physal ships the
+  harness, not the infra.
+* **Secrets** — credentials resolve through cuora refs at runtime;
+  nothing secret lives in the repo.
+
+## Neighbors
+
+* **tamias** — distributes physal packs/releases.
+* **tarsi** — the release plane (tags, changelogs).
+* **bupha/peregrin** — CI gate (`workflows/gate.yaml`).
+* **myco/sturn/kuda** — ledger, coordination, code-map.
+* **Consuming repos** (e.g. `ktbhealth/product`) — declare
+  `physal.config.ts`, keep their domains, extend arch-lint.
+
+---
+
+---
+url: /physal/explanation/decisions.md
+---
+# Decisions
+
+ADR-lite: decision → alternatives → consequence.
+
+## Framework, not library
+
+**Decision:** physal ships host harnesses (`apps/web`, `apps/cli`)
+and a Vite plugin; consumers configure, they don't assemble.
+
+**Alternatives:** publish only `@physal/*` libs and let each app
+wire kernel/plugins by hand.
+
+**Consequence:** less per-app boilerplate and one supported wiring
+path; the framework owns upgrade cadence. Consumers still keep full
+control via `physal.config.ts` and `localPlugins`.
+
+## physal.config.ts as the single config
+
+**Decision:** one pure-TS config file shared by Vite, codegen, tsc,
+drizzle-kit, vitest, and the jobs worker.
+
+**Alternatives:** Vite-only config; per-tool configs.
+
+**Consequence:** every toolchain leg sees the identical plugin set;
+no drift between dev and codegen. Cost: config can't express
+Vite-only options (those stay in `vite.config.ts`).
+
+## Real `.physal/*.gen.ts` + virtual modules
+
+**Decision:** codegen emits real files; Vite additionally serves
+`virtual:physal/*` for runtime wiring.
+
+**Alternatives:** virtual-only modules; committed generated files.
+
+**Consequence:** drizzle-kit/tsc/vitest resolve real paths without a
+running dev server; virtual modules keep runtime wiring fresh.
+Generated files stay gitignored — deterministic, never hand-edited.
+
+## Explicit plugin lists over filesystem globbing
+
+**Decision:** `plugins: [...]` in physal.config.ts is the
+composition boundary; `localPlugins` glob covers repo-local plugins.
+
+**Alternatives:** scan `node_modules/@physal/*` or a plugins/
+directory automatically.
+
+**Consequence:** tree-shaking is honest — unlisted packages are
+never resolved or bundled. Local plugins keep the ergonomics of a
+glob without giving up explicitness for published ones.
+
+## One distribution package (`@physal/framework`) over per-package git deps
+
+**Decision:** the repo distributes as a single package — root
+`package.json` (`@physal/framework`) whose `exports` map covers every
+`packages/<name>` subpath. Consumers install one git-tag dep and
+import `@physal/framework/<name>`.
+
+**Alternatives:** per-package `@physal/*` git-tag deps; npm
+registry publishing; per-package tarballs on release assets.
+
+**Consequence:** proven to work with bun/npm git deps today (the
+Phase-0 smoke test showed workspace members are NOT resolvable via
+`github:` deps — oven-sh/bun#15506). One version for the whole
+framework; `"sideEffects": false` + granular subpath exports keep
+tree-shaking honest. If per-package versioning is ever needed, the
+escape hatch is registry publishing — import specifiers would move
+from `@physal/framework/<name>` to `@physal/<name>`.
+
+---
+
+---
+url: /physal/reference/packages.md
+---
+# Packages
+
+Reference for the physal workspace — consumers import `@physal/framework/<name>` subpaths. Generated reference pages
+(cli/config/crate maps) join this section as `cypera.toml`
+generators come online.
+
+## Scaffolded
+
+| package | role |
+| --- | --- |
+| `@physal/framework/config` | `physal.config.ts` contract — `PhysalConfig` types, `definePhysalConfig`, `loadPhysalConfig` |
+| `@physal/framework/codegen` | `.physal/*.gen.ts` emitters + plugin-specifier resolution shared by `physal gen` and `@physal/framework/vite` |
+| `@physal/framework/vite` | `physal()` Vite plugin — config load, file emit, `virtual:physal/*` modules |
+| `@physal/framework/arch-lint` | oxlint architecture rules — `arch.physal()` / `arch.consumer()` / `arch.ui()` presets |
+| `apps/cli` | `physal` bin — `physal gen` (workspace member, not a framework export) |
+| `apps/web` | reference host harness proving the wiring (private) |
+
+## Migrated — foundation (waves A1–A2)
+
+Pure contracts and leaf infrastructure: `dsl`, `json-schema`,
+`statemachine`, `seed`, `authz`, `cron-port`, `crypto` (+ `aead`,
+`cipher`, `digest`, `keyring`, `secret-keyring` subpaths), `db`
+(+ `schema`, `table`, `testing`), `i18n`, `media`, `pubsub-port`,
+`queues-port` (+ `testing`).
+
+## Migrated — persistence & transport (wave B1)
+
+`db-sqlite` (+ `migrate`), `db-testing`, `tenant` (+ `schema`,
+`selector`, `testing`), `jobs-port`, `scheduler-port`, `scheduler-do`,
+`outbox`, `jobs-transport-redis`, `pubsub-transport-redis`.
+
+## Migrated — registry core (wave B2)
+
+`kernel` (plugin contract, registries, contribution slots),
+`driver-framework` (discovery + topo ordering), `pipeline`,
+`orchestrator` (incl. durable engine), `notifications-port`.
+
+## Migrated — edge adapters & authz (wave B3)
+
+`auth` (+ `schema`), `auth-better` (+ `client`), `rbac` (+ `vocabulary`),
+`crypto-stub`, `captcha`, `captcha-stub`, `captcha-turnstile`,
+`email`, `email-cloudflare`, `email-smtp` (+ `node-connect`),
+`email-stub`, `observability` (+ `client`, `metrics`),
+`observability-edge`, `observability-otlp`, `vault-keyring`, `builder`,
+`calendar`.
+
+## Migrated — host layer (wave B4)
+
+`platform`, `server-fns` (+ `testing`), `admin-store`, `dev-node`, `app-host` (see below).
+
+## Migrated — eval substrate
+
+`eval-core` — suite/runner machinery, `LlmPort`/`DecisionsPort`/
+`EvalPort` contracts, batch/calibrate/report. Service keys are
+namespaced `@physal/eval-core/*`.
+
+## Migrated — plugins, wave P1 (foundation)
+
+`audience`, `audit`, `builder-blocks`, `dashboard`, `document-store`,
+`error-page`, `fonts`, `forms`, `groups`, `i18n-plugin`, `middleware`,
+`not-found-page`, `platform-header`, `portal`, `pubsub`, `rbac-plugin`,
+`site`, `tenant-plugin`, `verify-email`, `views`.
+
+## Migrated — plugins, wave P2
+
+`invites`, `vault`, `kv`, `machines`, `manager`, `cron`, `theme`, `api`,
+`image`, `integrity`, `rich-text`, `schemas`, `templates`, `layouts`,
+`plugin-pipeline`, `triggers`, `wizards`, `pages`, `site-builder`,
+`flows`, `ai-model`, `ai-prompt`.
+
+## Migrated — plugins, wave P3 (edge-severed)
+
+`users`, `auth-plugin`, `sign-in-page`, `notifications`, `jobs`,
+`credentials` — clinical edges severed (doctor login moved out,
+patient-scope audit feed dropped, clinical probe sections removed).
+
+## Migrated — composition root
+
+`app-host` — generic `buildApp`/`BuildAppSpec`/`AppEnv`/`AppOptions`,
+`discoverClientPlugins`, dispatch/chrome/pages/boundaries/plugin-state
+machinery. Product keeps `createApp`/`defaultDrivers`/globs and
+clinical drivers.
+
+## Stays in the consumer (by design)
+
+Clinical packages & plugins (patients, consultations, doctors,
+clinician, agenda, patient-*, secretaries, pipeline-transcript,
+transcription-*, eval-persona/validator, dev-capture-test), the
+eval-consultation-bound adapter layer (`ai-adapter-*`, `ai-bridge`,
+`eval-adapter-*`, `eval-cli`, `orchestrator-ai`), `llm-eval`,
+`storage-dataset`, `transcription-asr/tts` plugins, and
+consumer-specific drivers/`physal.config.ts` wiring.
