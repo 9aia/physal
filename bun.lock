@@ -40,6 +40,19 @@
         "vite": "^7.0.0",
       },
     },
+    "packages/admin-store": {
+      "name": "@physal/admin-store",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "@types/node": "^22.10.2",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/arch-lint": {
       "name": "@physal/arch-lint",
       "version": "0.1.0",
@@ -233,6 +246,19 @@
     },
     "packages/db-testing": {
       "name": "@physal/db-testing",
+      "version": "0.1.0",
+      "dependencies": {
+        "better-sqlite3": "^13.0.3",
+      },
+      "devDependencies": {
+        "@types/better-sqlite3": "^9.6.0",
+        "@types/node": "^22.10.2",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/dev-node": {
+      "name": "@physal/dev-node",
       "version": "0.1.0",
       "dependencies": {
         "better-sqlite3": "^13.0.3",
@@ -468,6 +494,18 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/platform": {
+      "name": "@physal/platform",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/pubsub-port": {
       "name": "@physal/pubsub-port",
       "version": "0.1.0",
@@ -533,6 +571,19 @@
     "packages/seed": {
       "name": "@physal/seed",
       "version": "0.1.0",
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/server-fns": {
+      "name": "@physal/server-fns",
+      "version": "0.1.0",
+      "dependencies": {
+        "@tanstack/react-router": "1.170.46",
+        "@tanstack/react-start": "1.169.5",
+        "effect": "4.1.2",
+      },
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
@@ -862,6 +913,8 @@
 
     "@oxlint/plugins": ["@oxlint/plugins@1.91.0", "", {}, "sha512-Fh+SOBxMu7/pbSk84WG4BN6npcxxlF4jWNQJ+S4IUNyvSVeQwOVTFQMD/Dx2EqBQ1lVeCADcJ+0rzT1BKQ9cUA=="],
 
+    "@physal/admin-store": ["@physal/admin-store@workspace:packages/admin-store"],
+
     "@physal/arch-lint": ["@physal/arch-lint@workspace:packages/arch-lint"],
 
     "@physal/auth": ["@physal/auth@workspace:packages/auth"],
@@ -897,6 +950,8 @@
     "@physal/db-sqlite": ["@physal/db-sqlite@workspace:packages/db-sqlite"],
 
     "@physal/db-testing": ["@physal/db-testing@workspace:packages/db-testing"],
+
+    "@physal/dev-node": ["@physal/dev-node@workspace:packages/dev-node"],
 
     "@physal/driver-framework": ["@physal/driver-framework@workspace:packages/driver-framework"],
 
@@ -938,6 +993,8 @@
 
     "@physal/pipeline": ["@physal/pipeline@workspace:packages/pipeline"],
 
+    "@physal/platform": ["@physal/platform@workspace:packages/platform"],
+
     "@physal/pubsub-port": ["@physal/pubsub-port@workspace:packages/pubsub-port"],
 
     "@physal/pubsub-transport-redis": ["@physal/pubsub-transport-redis@workspace:packages/pubsub-transport-redis"],
@@ -951,6 +1008,8 @@
     "@physal/scheduler-port": ["@physal/scheduler-port@workspace:packages/scheduler-port"],
 
     "@physal/seed": ["@physal/seed@workspace:packages/seed"],
+
+    "@physal/server-fns": ["@physal/server-fns@workspace:packages/server-fns"],
 
     "@physal/statemachine": ["@physal/statemachine@workspace:packages/statemachine"],
 

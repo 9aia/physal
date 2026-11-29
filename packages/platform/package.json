@@ -1,0 +1,31 @@
+{
+  "name": "@physal/platform",
+  "version": "0.1.0",
+  "private": false,
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./plugin-states": "./src/plugin-states.ts",
+    "./element-kinds": "./src/element-kinds.ts",
+    "./routes": "./src/routes.ts",
+    "./capabilities": "./src/capabilities.ts",
+    "./keywords": "./src/keywords.ts",
+    "./middleware": "./src/middleware.ts"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.1",
+    "effect": "4.1.2"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2",
+    "vitest": "5.1.0"
+  }
+}
