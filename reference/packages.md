@@ -46,7 +46,7 @@ Pure contracts and leaf infrastructure: `dsl`, `json-schema`,
 
 ## Migrated — host layer (wave B4)
 
-`platform`, `server-fns` (+ `testing`), `admin-store`, `dev-node`.
+`platform`, `server-fns` (+ `testing`), `admin-store`, `dev-node`, `app-host` (see below).
 
 ## Migrated — eval substrate
 
@@ -54,14 +54,39 @@ Pure contracts and leaf infrastructure: `dsl`, `json-schema`,
 `EvalPort` contracts, batch/calibrate/report. Service keys are
 namespaced `@physal/eval-core/*`.
 
-## Planned (remaining waves)
+## Migrated — plugins, wave P1 (foundation)
 
-- **AI adapters** — `ai-bridge`, `ai-adapter-acp/node/openai`,
-  `orchestrator-ai`, `eval-adapter-*`, `eval-cli` (pending the ACP
-  wire-contract extraction from the consumer eval pack)
-- **Composition root** — `app-host` (becomes the generic
-  `buildApp` once plugins land)
-- **Plugins** — auth, users, groups, rbac, tenant, portal, audit,
-  vault, kv, i18n, notifications, pages, forms, jobs, queue, cron,
-  machines, ai-model, ai-prompt, document-store, …
-- **UI** — `@physal/framework/ui` (+ `apps/storybook`)
+`audience`, `audit`, `builder-blocks`, `dashboard`, `document-store`,
+`error-page`, `fonts`, `forms`, `groups`, `i18n-plugin`, `middleware`,
+`not-found-page`, `platform-header`, `portal`, `pubsub`, `rbac-plugin`,
+`site`, `tenant-plugin`, `verify-email`, `views`.
+
+## Migrated — plugins, wave P2
+
+`invites`, `vault`, `kv`, `machines`, `manager`, `cron`, `theme`, `api`,
+`image`, `integrity`, `rich-text`, `schemas`, `templates`, `layouts`,
+`plugin-pipeline`, `triggers`, `wizards`, `pages`, `site-builder`,
+`flows`, `ai-model`, `ai-prompt`.
+
+## Migrated — plugins, wave P3 (edge-severed)
+
+`users`, `auth-plugin`, `sign-in-page`, `notifications`, `jobs`,
+`credentials` — clinical edges severed (doctor login moved out,
+patient-scope audit feed dropped, clinical probe sections removed).
+
+## Migrated — composition root
+
+`app-host` — generic `buildApp`/`BuildAppSpec`/`AppEnv`/`AppOptions`,
+`discoverClientPlugins`, dispatch/chrome/pages/boundaries/plugin-state
+machinery. Product keeps `createApp`/`defaultDrivers`/globs and
+clinical drivers.
+
+## Stays in the consumer (by design)
+
+Clinical packages & plugins (patients, consultations, doctors,
+clinician, agenda, patient-*, secretaries, pipeline-transcript,
+transcription-*, eval-persona/validator, dev-capture-test), the
+eval-consultation-bound adapter layer (`ai-adapter-*`, `ai-bridge`,
+`eval-adapter-*`, `eval-cli`, `orchestrator-ai`), `llm-eval`,
+`storage-dataset`, `transcription-asr/tts` plugins, and
+consumer-specific drivers/`physal.config.ts` wiring.
