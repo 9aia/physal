@@ -12,13 +12,12 @@
     "./baseline.gen": "./src/baseline.gen.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "effect": "4.1.2"
   },
   "devDependencies": {
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

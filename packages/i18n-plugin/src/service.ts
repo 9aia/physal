@@ -1,18 +1,17 @@
 import * as Effect from "effect/Effect";
 
 import {
-  I18N_MANIFEST,
   PSEUDO_LOCALE,
   pseudoLocalize,
   resolveRow,
   type I18nShape,
   type LocaleChain,
-  type MessageParam,
   type ScopeChain,
 } from "../../i18n/src/index.ts";
 import { renderMessage, resolveMessage } from "../../i18n/src/index.ts";
 
 import type { I18nRuntimeShape } from "./runtime.ts";
+import { I18nCatalogSource, manifestFromSource } from "./source.ts";
 
 /**
  * Missing-key telemetry: `ResolvedMessage.source.kind ===
@@ -146,17 +145,16 @@ export const requestI18n = (
         return resolved;
       }),
     paramsFor: (namespace, key) =>
-      Effect.map(catalog(), (index) => {
+      Effect.gen(function* () {
+        const index = yield* catalog();
         const row = resolveRow(index, { namespace, key, scopeChain, locales });
         if (row !== undefined) return row.params;
         // Manifest contract covers code-side baselines (app.* and
-        // migrated plugin string catalogs) even before rows exist.
-        const manifestNs = (
-          I18N_MANIFEST as unknown as Record<
-            string,
-            Record<string, { params: readonly MessageParam[] }>
-          >
-        )[namespace];
+        // migrated plugin string catalogs) even before rows exist —
+        // the consumer-injected I18nCatalogSource manifest, or the
+        // shipped empty default when none is provided.
+        const source = yield* Effect.serviceOption(I18nCatalogSource);
+        const manifestNs = manifestFromSource(source)[namespace];
         return manifestNs?.[key]?.params ?? [];
       }),
   };

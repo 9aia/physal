@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { Db, makeDb } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";
@@ -8,9 +8,10 @@ import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
 
 // An empty code-catalog baseline: the seed must still write locales but
-// skip the baseline sync entirely (namespaces stay empty). The baseline
-// loads lazily via the "@physal/i18n/baseline.gen" subpath — mock
-// that module, not the barrel.
+// skip the baseline sync entirely (namespaces stay empty). The shipped
+// "@physal/i18n/baseline.gen" is already empty — mock that module
+// anyway so the test keeps asserting the skip path even if a fixture
+// baseline is ever reintroduced.
 vi.mock("../../i18n/src/baseline.gen.ts", () => ({ I18N_BASELINE: [] }));
 
 import { i18nLocales, i18nNamespaces } from "./index.ts";

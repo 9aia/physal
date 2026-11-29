@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vite-plus/test";
 
 import { Db, makeDb, type DbClient } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";
@@ -9,13 +9,14 @@ import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";
 
 import { Forbidden } from "../../authz/src/index.ts";
-import { i18nManifestHash } from "../../i18n/src/index.ts";
+import { i18nManifestHash, type I18nManifestShape } from "../../i18n/src/index.ts";
 import { PlatformAdmin, type PlatformAdminShape } from "../../platform/src/index.ts";
 import { Permissions, type PermissionsShape } from "../../rbac/src/index.ts";
 
 import { I18nAdmin, I18nAdminLive, I18nValidationError } from "./admin.ts";
 import { i18nMessages, i18nNamespaces } from "./index.ts";
 import { I18nRuntimeLive } from "./runtime.ts";
+import { I18nCatalogSource } from "./source.ts";
 
 /**
  * I18nAdmin.coverage() — per-namespace translation coverage over
@@ -26,10 +27,24 @@ import { I18nRuntimeLive } from "./runtime.ts";
  * en, pt-BR, es enabled + qps disabled — qps is still a locale ROW,
  * so coverage's `translated` record carries an entry for it.
  *
- * Manifest-drift fixtures reuse REAL I18N_MANIFEST namespace names
- * (app, agenda, audit): drift compares i18n_namespaces.manifest_hash
- * against i18nManifestHash(ns) computed live.
+ * Manifest-drift fixtures inject a small I18nCatalogSource manifest
+ * (the shipped I18N_MANIFEST is intentionally empty — no product
+ * catalog is baked into the framework): drift compares
+ * i18n_namespaces.manifest_hash against i18nManifestHash(ns, MANIFEST)
+ * computed live.
  */
+
+/** Injected manifest contract for the drift fixtures below. */
+const MANIFEST: I18nManifestShape = {
+  "cov.drift.yes": { a: { params: [] } },
+  "cov.drift.no": { b: { params: [{ name: "x" }] } },
+  // "cov.drift.unrecorded" has NO manifest entry — stored "" hash.
+};
+
+const CATALOG_SOURCE = {
+  manifest: MANIFEST,
+  loadBaseline: () => Promise.resolve([]),
+};
 
 let db: DbClient;
 
@@ -46,7 +61,13 @@ const makeRuntime = (gate: PlatformAdminShape = adminGate) =>
   ManagedRuntime.make(
     I18nAdminLive.pipe(
       Layer.provide(I18nRuntimeLive),
-      Layer.provide(Layer.mergeAll(Layer.succeed(Db, db), Layer.succeed(PlatformAdmin, gate))),
+      Layer.provide(
+        Layer.mergeAll(
+          Layer.succeed(Db, db),
+          Layer.succeed(PlatformAdmin, gate),
+          Layer.succeed(I18nCatalogSource, CATALOG_SOURCE),
+        ),
+      ),
     ),
   );
 
@@ -71,6 +92,7 @@ const makeRuntimeWithPermissions = (permissions: PermissionsShape, gate: Platfor
           Layer.succeed(Db, db),
           Layer.succeed(PlatformAdmin, gate),
           Layer.succeed(Permissions, permissions),
+          Layer.succeed(I18nCatalogSource, CATALOG_SOURCE),
         ),
       ),
     ),
@@ -128,26 +150,28 @@ beforeAll(async () => {
     { namespace: "cov.reg", pluginId: "cov-plugin", defaultLocale: "pt-BR" },
     { namespace: "cov.empty", pluginId: "", defaultLocale: "en" },
     { namespace: "cov.scoped", pluginId: "scoped-plugin", defaultLocale: "en" },
-    // Manifest-drift fixtures — all three names exist in
-    // I18N_MANIFEST, exercising each manifestDrift verdict:
-    //   app   — stored hash predates the current contract
-    //   agenda — stored hash matches the live manifest
-    //   audit — registered before hash recording ("")
-    { namespace: "app", pluginId: "", defaultLocale: "en" },
-    { namespace: "agenda", pluginId: "", defaultLocale: "en" },
-    { namespace: "audit", pluginId: "", defaultLocale: "en" },
+    // Manifest-drift fixtures — cov.drift.yes/no exist in the
+    // injected MANIFEST, exercising each manifestDrift verdict:
+    //   cov.drift.yes        — stored hash predates the current contract
+    //   cov.drift.no         — stored hash matches the live manifest
+    //   cov.drift.unrecorded — registered before hash recording ("")
+    { namespace: "cov.drift.yes", pluginId: "", defaultLocale: "en" },
+    { namespace: "cov.drift.no", pluginId: "", defaultLocale: "en" },
+    { namespace: "cov.drift.unrecorded", pluginId: "", defaultLocale: "en" },
   ]);
   // Stored hashes are written post-insert so the fixtures can embed
-  // i18nManifestHash("agenda") — the CURRENT contract hash.
+  // i18nManifestHash("cov.drift.no", MANIFEST) — the CURRENT contract
+  // hash under the injected manifest.
   await db
     .update(i18nNamespaces)
     .set({ manifestHash: "00000000" })
-    .where(eq(i18nNamespaces.namespace, "app"));
+    .where(eq(i18nNamespaces.namespace, "cov.drift.yes"));
   await db
     .update(i18nNamespaces)
-    .set({ manifestHash: i18nManifestHash("agenda") ?? "" })
-    .where(eq(i18nNamespaces.namespace, "agenda"));
-  // audit keeps the column default "" — the unrecorded case.
+    .set({ manifestHash: i18nManifestHash("cov.drift.no", MANIFEST) ?? "" })
+    .where(eq(i18nNamespaces.namespace, "cov.drift.no"));
+  // cov.drift.unrecorded keeps the column default "" — the
+  // unrecorded case.
   await db.insert(i18nMessages).values([
     // cov.reg: 4 distinct keys across locales/statuses.
     COV_MSG("cov.reg", "a", "en", { value: "A" }),
@@ -233,7 +257,7 @@ describe("I18nAdmin coverage", () => {
 
   it("reports manifestDrift yes when the stored hash is stale", async () => {
     const out = await runCoverage(makeRuntime());
-    const cov = out.find((n) => n.namespace === "app");
+    const cov = out.find((n) => n.namespace === "cov.drift.yes");
     expect(cov).toBeDefined();
     expect(cov?.manifestHash).toBe("00000000");
     expect(cov?.manifestDrift).toBe("yes");
@@ -241,17 +265,19 @@ describe("I18nAdmin coverage", () => {
 
   it("reports manifestDrift no when the stored hash matches the manifest", async () => {
     const out = await runCoverage(makeRuntime());
-    const cov = out.find((n) => n.namespace === "agenda");
+    const cov = out.find((n) => n.namespace === "cov.drift.no");
     expect(cov).toBeDefined();
-    expect(cov?.manifestHash).toBe(i18nManifestHash("agenda"));
+    expect(cov?.manifestHash).toBe(i18nManifestHash("cov.drift.no", MANIFEST));
     expect(cov?.manifestDrift).toBe("no");
   });
 
   it("reports manifestDrift unrecorded for empty hash and manifest-less namespaces", async () => {
     const out = await runCoverage(makeRuntime());
-    // In the manifest but never hash-recorded.
-    expect(out.find((n) => n.namespace === "audit")?.manifestDrift).toBe("unrecorded");
-    // cov.* fixtures aren't in I18N_MANIFEST — DB-only orphans.
+    // In the injected manifest but never hash-recorded.
+    expect(out.find((n) => n.namespace === "cov.drift.unrecorded")?.manifestDrift).toBe(
+      "unrecorded",
+    );
+    // cov.* fixtures aren't in the injected manifest — DB-only orphans.
     expect(out.find((n) => n.namespace === "cov.reg")?.manifestDrift).toBe("unrecorded");
     expect(out.find((n) => n.namespace === "cov.orphan")?.manifestDrift).toBe("unrecorded");
     expect(out.find((n) => n.namespace === "cov.empty")?.manifestDrift).toBe("unrecorded");

@@ -34,11 +34,12 @@ export {
 } from "./resolve.ts";
 export { createCatalogT, flattenCatalog, sliceMessages } from "./catalog.ts";
 export { I18n, bindNamespace, type I18nShape, type TParams } from "./service.ts";
-// I18N_BASELINE is deliberately NOT re-exported here: the
-// ~24k-line seed dataset must stay out of the worker bundle — consumers
-// that need it import the "@physal/i18n/baseline.gen" subpath so bundlers
-// can code-split/lazy-load it.
+// I18N_BASELINE is deliberately NOT re-exported here: consumer seed
+// datasets must stay out of the worker bundle — consumers that need
+// it import their own baseline.gen (or "@physal/i18n/baseline.gen",
+// which ships EMPTY) via a dedicated subpath so bundlers can
+// code-split/lazy-load it.
 export { LOCALE_META } from "./locales.ts";
 export { I18N_BASE_CATALOG, I18N_BASE_LOCALES, I18N_MANIFEST } from "./manifest.gen.ts";
-export { i18nManifestHash } from "./manifest.ts";
+export { i18nManifestHash, type I18nManifestShape } from "./manifest.ts";
 export type { I18nKey, I18nTypedT } from "./types.gen.ts";

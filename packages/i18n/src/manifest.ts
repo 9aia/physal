@@ -29,15 +29,27 @@ const fnv1a = (input: string): string => {
   return (h >>> 0).toString(16).padStart(8, "0");
 };
 
-type ManifestShape = Record<string, Record<string, { params: readonly { name: string }[] }>>;
+/** Shape of a generated I18N_MANIFEST: namespace → key → declared
+ * params. Consumers generate their own manifest.gen and inject it —
+ * the shipped gen file is intentionally empty. */
+export type I18nManifestShape = Record<
+  string,
+  Record<string, { params: readonly { name: string }[] }>
+>;
 
 /**
- * Stable hash of the namespace's I18N_MANIFEST contract, or null when
+ * Stable hash of the namespace's manifest contract, or null when
  * the namespace has no manifest entry (DB-only orphans, tenant/plugin
  * catalogs that never went through gen-i18n-manifest).
+ *
+ * `manifest` defaults to the (empty) shipped I18N_MANIFEST — pass a
+ * consumer-generated manifest to hash against it instead.
  */
-export const i18nManifestHash = (namespace: string): string | null => {
-  const entry = (I18N_MANIFEST as unknown as ManifestShape)[namespace];
+export const i18nManifestHash = (
+  namespace: string,
+  manifest: I18nManifestShape = I18N_MANIFEST as unknown as I18nManifestShape,
+): string | null => {
+  const entry = manifest[namespace];
   if (entry === undefined) return null;
   const canonical = Object.keys(entry)
     .sort()

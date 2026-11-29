@@ -1,5 +1,5 @@
 import { and, eq } from "drizzle-orm";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 
 import { Db, makeDb, type DbClient } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";
@@ -13,13 +13,14 @@ import {
   GLOBAL_SCOPE,
   i18nManifestHash,
   localeChain,
+  type I18nManifestShape,
   type LocaleChain,
   type ScopeChain,
 } from "../../i18n/src/index.ts";
 import { PlatformAdmin } from "../../platform/src/index.ts";
 import { Permissions } from "../../rbac/src/index.ts";
 
-import { syncBaseline } from "./baseline.ts";
+import { syncBaseline, type BaselineEntry } from "./baseline.ts";
 import { I18nAdmin, type I18nAdminShape } from "./contract.ts";
 import { i18nLocales, i18nMessages, i18nNamespaces, i18nPanelPlugin } from "./index.ts";
 import {
@@ -30,6 +31,7 @@ import {
   STAMP_TTL_MS,
 } from "./runtime.ts";
 import { requestI18n } from "./service.ts";
+import { I18nCatalogSource, type I18nCatalogSourceShape } from "./source.ts";
 import {
   bumpCatalogRevision,
   catalogStamp,
@@ -39,6 +41,15 @@ import {
 } from "./store.ts";
 
 let db: DbClient;
+
+/** Inline manifest fixture — the shipped I18N_MANIFEST is empty, so
+ * drift-hash assertions run against an injected contract. */
+const FIXTURE_MANIFEST: I18nManifestShape = {
+  app: {
+    title: { params: [{ name: "name" }] },
+    welcome: { params: [] },
+  },
+};
 
 beforeAll(() => {
   db = makeDb(makeTestD1());
@@ -132,17 +143,20 @@ describe("syncBaseline", () => {
 
   it("refreshes manifest_hash on re-sync, preserving pluginId/defaultLocale", async () => {
     // "app" was registered by the first syncBaseline test — corrupt
-    // its stored hash, then re-sync: the upsert arm must restore the
-    // live I18N_MANIFEST hash (the ops path that clears drift).
+    // its stored hash, then re-sync with an injected manifest: the
+    // upsert arm must restore the live contract hash (the ops path
+    // that clears drift).
     await db
       .update(i18nNamespaces)
       .set({ manifestHash: "stalehash", pluginId: "kept.plugin", defaultLocale: "pt-BR" })
       .where(eq(i18nNamespaces.namespace, "app"));
-    await syncBaseline(db, [
-      { namespace: "app", key: "title", locale: "en", value: "Hello {name}" },
-    ]);
+    await syncBaseline(
+      db,
+      [{ namespace: "app", key: "title", locale: "en", value: "Hello {name}" }],
+      FIXTURE_MANIFEST,
+    );
     const [row] = await db.select().from(i18nNamespaces).where(eq(i18nNamespaces.namespace, "app"));
-    expect(row?.manifestHash).toBe(i18nManifestHash("app") ?? "");
+    expect(row?.manifestHash).toBe(i18nManifestHash("app", FIXTURE_MANIFEST) ?? "");
     expect(row?.pluginId).toBe("kept.plugin");
     expect(row?.defaultLocale).toBe("pt-BR");
   });
@@ -654,10 +668,31 @@ describe("I18nRuntime cache", () => {
 });
 
 describe("runtime auto-seed", () => {
-  it("seeds the qps locale and baseline namespaces on an empty database", async () => {
+  /** Injected catalog source fixture — stands in for a consumer's
+   * generated manifest.gen/baseline.gen (the shipped gen files are
+   * intentionally empty). */
+  const SEED_ENTRIES: readonly BaselineEntry[] = [
+    { namespace: "seed.ns", key: "hello", locale: "en", value: "Seeded {name}" },
+    { namespace: "seed.ns", key: "hello", locale: "pt-BR", value: "Semeado {name}" },
+    { namespace: "seed.other", key: "k", locale: "en", value: "Other" },
+  ];
+  const SEED_MANIFEST: I18nManifestShape = {
+    "seed.ns": { hello: { params: [{ name: "name" }] } },
+    "seed.other": { k: { params: [] } },
+  };
+  const seedSource: I18nCatalogSourceShape = {
+    manifest: SEED_MANIFEST,
+    loadBaseline: () => Promise.resolve(SEED_ENTRIES),
+  };
+
+  it("seeds locales and the injected baseline on an empty database", async () => {
     const fresh = makeDb(makeTestD1());
     const runtime = ManagedRuntime.make(
-      I18nRuntimeLive.pipe(Layer.provide(Layer.succeed(Db, fresh))),
+      I18nRuntimeLive.pipe(
+        Layer.provide(
+          Layer.mergeAll(Layer.succeed(Db, fresh), Layer.succeed(I18nCatalogSource, seedSource)),
+        ),
+      ),
     );
     await runtime.runPromise(Effect.void);
 
@@ -669,14 +704,30 @@ describe("runtime auto-seed", () => {
     }
     expect(locales.find((l) => l.code === "qps")?.enabled).toBe(false);
 
-    // The baseline loads lazily from the "@physal/i18n/baseline.gen"
-    // subpath — assert against whatever it exports.
-    const core = (await import("../../i18n/src/baseline.gen.ts")) as {
-      I18N_BASELINE: readonly { namespace: string }[];
-    };
-    const expected = new Set(core.I18N_BASELINE.map((e) => e.namespace)).size;
+    // The injected baseline seeds namespaces + published rows, with
+    // manifest_hash snapshotted from the injected manifest.
     const namespaces = await fresh.select().from(i18nNamespaces);
-    expect(namespaces).toHaveLength(expected);
+    expect(namespaces.map((n) => n.namespace).sort()).toEqual(["seed.ns", "seed.other"]);
+    const seedNs = namespaces.find((n) => n.namespace === "seed.ns");
+    expect(seedNs?.manifestHash).toBe(i18nManifestHash("seed.ns", SEED_MANIFEST) ?? "");
+    const messages = await fresh.select().from(i18nMessages);
+    expect(messages).toHaveLength(SEED_ENTRIES.length);
+    expect(messages.every((m) => m.status === "published")).toBe(true);
+  });
+
+  it("seeds locales but skips baseline sync when no catalog source is provided", async () => {
+    // The shipped baseline.gen is empty — the default loader resolves
+    // to zero entries and namespaces stay empty (same contract as
+    // runtime-empty-baseline.test.ts, exercised through the real
+    // gen subpath here).
+    const fresh = makeDb(makeTestD1());
+    const runtime = ManagedRuntime.make(
+      I18nRuntimeLive.pipe(Layer.provide(Layer.succeed(Db, fresh))),
+    );
+    await runtime.runPromise(Effect.void);
+
+    expect(await fresh.select().from(i18nLocales)).not.toHaveLength(0);
+    expect(await fresh.select().from(i18nNamespaces)).toHaveLength(0);
   });
 
   it("skips baseline on a populated database and survives seed failure", async () => {
@@ -754,8 +805,15 @@ describe("runtime auto-seed", () => {
         return typeof v === "function" ? v.bind(target) : v;
       },
     }) as unknown as DbClient;
+    // Inject the fixture catalog source so the re-seed lands real
+    // rows — the shipped baseline.gen is empty and would leave the
+    // catalog index empty even after a successful re-seed.
     const runtime = ManagedRuntime.make(
-      I18nRuntimeLive.pipe(Layer.provide(Layer.succeed(Db, flaky))),
+      I18nRuntimeLive.pipe(
+        Layer.provide(
+          Layer.mergeAll(Layer.succeed(Db, flaky), Layer.succeed(I18nCatalogSource, seedSource)),
+        ),
+      ),
     );
     const rt = await runtime.runPromise(
       Effect.gen(function* () {

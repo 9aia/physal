@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { createCatalogT, flattenCatalog, sliceMessages } from "./catalog.ts";
 import { isParametrizedMessage, paramMessage } from "./message.ts";

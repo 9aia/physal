@@ -128,7 +128,8 @@ export interface NamespaceCoverage {
    * namespace was never registered through syncBaseline or predates
    * hash recording. */
   readonly manifestHash: string;
-  /** Contract drift vs the live I18N_MANIFEST:
+  /** Contract drift vs the injected manifest (I18nCatalogSource, or
+   * the empty shipped default):
    * - "yes" — a hash was recorded and no longer matches the manifest;
    * - "no" — recorded hash matches the current manifest;
    * - "unrecorded" — no stored hash, or the namespace has no manifest

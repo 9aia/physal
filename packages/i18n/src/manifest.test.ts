@@ -1,32 +1,64 @@
 import { describe, expect, it } from "vitest";
 
-import { I18N_MANIFEST } from "./manifest.gen.ts";
-import { i18nManifestHash } from "./manifest.ts";
+import { i18nManifestHash, type I18nManifestShape } from "./manifest.ts";
+
+/**
+ * Inline fixture manifest — the shipped I18N_MANIFEST is intentionally
+ * empty (no product catalog baked into the framework), so every hash
+ * assertion runs against this injected contract.
+ */
+const FIXTURE: I18nManifestShape = {
+  "cov.alpha": {
+    title: { params: [] },
+    greet: { params: [{ name: "name" }] },
+  },
+  "cov.beta": {
+    // Param order differs from declaration order below on purpose —
+    // the canonical form sorts param names, so this hashes identically
+    // to a manifest declaring them sorted.
+    step: { params: [{ name: "total" }, { name: "current" }] },
+  },
+};
 
 describe("i18nManifestHash", () => {
   it("is deterministic — same namespace hashes identically across calls", () => {
-    expect(i18nManifestHash("app")).toBe(i18nManifestHash("app"));
-    expect(i18nManifestHash("patients")).toBe(i18nManifestHash("patients"));
+    expect(i18nManifestHash("cov.alpha", FIXTURE)).toBe(i18nManifestHash("cov.alpha", FIXTURE));
+    expect(i18nManifestHash("cov.beta", FIXTURE)).toBe(i18nManifestHash("cov.beta", FIXTURE));
   });
 
   it("returns an 8-char lowercase hex digest", () => {
-    for (const ns of Object.keys(I18N_MANIFEST)) {
-      expect(i18nManifestHash(ns)).toMatch(/^[0-9a-f]{8}$/);
+    for (const ns of Object.keys(FIXTURE)) {
+      expect(i18nManifestHash(ns, FIXTURE)).toMatch(/^[0-9a-f]{8}$/);
     }
   });
 
   it("differs across namespaces with different contracts", () => {
-    const hashes = new Set(Object.keys(I18N_MANIFEST).map((ns) => i18nManifestHash(ns)));
+    const hashes = new Set(Object.keys(FIXTURE).map((ns) => i18nManifestHash(ns, FIXTURE)));
     // Sanity: the fixture manifest is large enough that a hash
     // function collapsing everything to one digest would be caught.
     expect(hashes.size).toBeGreaterThan(1);
-    expect(i18nManifestHash("app")).not.toBe(i18nManifestHash("agenda"));
+    expect(i18nManifestHash("cov.alpha", FIXTURE)).not.toBe(i18nManifestHash("cov.beta", FIXTURE));
+  });
+
+  it("param order is not part of the contract", () => {
+    const reordered: I18nManifestShape = {
+      "cov.beta": {
+        step: { params: [{ name: "current" }, { name: "total" }] },
+      },
+    };
+    expect(i18nManifestHash("cov.beta", reordered)).toBe(i18nManifestHash("cov.beta", FIXTURE));
   });
 
   it("returns null for namespaces absent from the manifest", () => {
-    expect(i18nManifestHash("cov.orphan")).toBeNull();
-    expect(i18nManifestHash("")).toBeNull();
-    expect(i18nManifestHash("not.a.namespace")).toBeNull();
+    expect(i18nManifestHash("cov.orphan", FIXTURE)).toBeNull();
+    expect(i18nManifestHash("", FIXTURE)).toBeNull();
+    expect(i18nManifestHash("not.a.namespace", FIXTURE)).toBeNull();
+  });
+
+  it("returns null for every namespace against the shipped empty manifest", () => {
+    // Default parameter: no injected manifest → the empty gen file.
+    expect(i18nManifestHash("cov.alpha")).toBeNull();
+    expect(i18nManifestHash("app")).toBeNull();
   });
 
   it("matches an independently computed FNV-1a hash of the canonical contract", () => {
@@ -40,12 +72,11 @@ describe("i18nManifestHash", () => {
       }
       return (h >>> 0).toString(16).padStart(8, "0");
     };
-    type Entry = Record<string, { params: readonly { name: string }[] }>;
-    for (const [ns, entry] of Object.entries(I18N_MANIFEST as Record<string, Entry>)) {
+    for (const [ns, entry] of Object.entries(FIXTURE)) {
       const canonical = Object.keys(entry)
         .sort()
         .map((key) => [key, entry[key]!.params.map((p) => p.name).sort()]);
-      expect(i18nManifestHash(ns), ns).toBe(fnv1a(JSON.stringify(canonical)));
+      expect(i18nManifestHash(ns, FIXTURE), ns).toBe(fnv1a(JSON.stringify(canonical)));
     }
   });
 });

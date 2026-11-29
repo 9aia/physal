@@ -1,7 +1,12 @@
 import { and, eq, inArray, sql } from "drizzle-orm";
 
 import type { DbClient } from "../../db/src/index.ts";
-import { i18nManifestHash, parseMessage } from "../../i18n/src/index.ts";
+import {
+  I18N_MANIFEST,
+  i18nManifestHash,
+  parseMessage,
+  type I18nManifestShape,
+} from "../../i18n/src/index.ts";
 
 import { MAX_MESSAGE_VALUE_LENGTH, validateMessageId } from "./contract.ts";
 import { i18nMessages, i18nNamespaces } from "./schema.ts";
@@ -131,6 +136,11 @@ export const prepareBaselineEntries = (
 export const syncBaseline = async (
   db: DbClient,
   entries: readonly BaselineEntry[],
+  // Consumer-generated manifest for drift hashes — defaults to the
+  // shipped (empty) I18N_MANIFEST, which records "" for every
+  // namespace. Pass the consumer's manifest.gen to keep drift
+  // detection meaningful.
+  manifest: I18nManifestShape = I18N_MANIFEST as unknown as I18nManifestShape,
 ): Promise<BaselineResult> => {
   const prepared = prepareBaselineEntries(entries);
   let skipped = prepared.skipped;
@@ -185,14 +195,16 @@ export const syncBaseline = async (
       pluginId: "",
       defaultLocale: "en",
       // Snapshot the code-side contract at registration: drift checks
-      // compare this against the live I18N_MANIFEST. "" for
+      // compare this against the injected manifest (I18N_MANIFEST
+      // default — empty unless a consumer catalog source is provided).
+      // "" for
       // namespaces absent from the manifest (DB-only copy). On
       // conflict only manifest_hash refreshes (excluded value) —
       // pluginId/defaultLocale stay as first registered, and a
       // baseline re-import is the ops path that clears drift.
       // Runtime seed only reaches this on an empty namespaces
       // table, so the update arm never fires there.
-      manifestHash: i18nManifestHash(ns) ?? "",
+      manifestHash: i18nManifestHash(ns, manifest) ?? "",
     }));
     // Same bound-parameter ceiling as the message insert — 4 params
     // per namespace row: drizzle binds namespace/pluginId/

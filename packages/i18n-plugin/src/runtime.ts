@@ -1,6 +1,7 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Option from "effect/Option";
 import * as Ref from "effect/Ref";
 import * as Schedule from "effect/Schedule";
 
@@ -9,12 +10,14 @@ import {
   indexMessages,
   LOCALE_META,
   PSEUDO_LOCALE,
+  type I18nManifestShape,
   type LocaleChain,
   type MessageRow,
   type ScopeChain,
 } from "../../i18n/src/index.ts";
 
 import { syncBaseline, type BaselineEntry } from "./baseline.ts";
+import { I18nCatalogSource, manifestFromSource } from "./source.ts";
 import { i18nLocales, i18nNamespaces } from "./schema.ts";
 import { catalogStamp, listPublishedRows } from "./store.ts";
 
@@ -76,12 +79,13 @@ const putCache = (
 };
 
 /**
- * Lazy baseline loader: the ~24k-line I18N_BASELINE dataset is
- * NOT statically imported — the dynamic import lets bundlers keep it
- * out of the always-loaded worker path (separate chunk where the
- * target supports code splitting). Production bootstrap is the
- * deploy-time `i18n:import-baseline --sql | wrangler d1 execute`
- * runbook; this path covers fresh dev DBs and first-boot stragglers.
+ * Default lazy baseline loader: the shipped "@physal/i18n/baseline.gen"
+ * is EMPTY (no product catalog in the framework) — consumers inject
+ * their generated dataset via I18nCatalogSource. The dynamic import
+ * stays so bundlers keep even that chunk out of the always-loaded
+ * worker path. Production bootstrap is the deploy-time
+ * `i18n:import-baseline --sql | wrangler d1 execute` runbook; this
+ * path covers fresh dev DBs and first-boot stragglers.
  */
 const loadBaselineEntries = (): Promise<readonly BaselineEntry[]> =>
   import("../../i18n/src/baseline.gen.ts").then((m) => m.I18N_BASELINE);
@@ -105,22 +109,26 @@ const SEED_LOCALES = Object.entries(LOCALE_META).map(([code, meta]) => ({
  * the lazy re-check in the load path relies on after a failed
  * layer-build attempt.
  */
-const seedRuntimeDefaults = async (db: DbClient): Promise<void> => {
+const seedRuntimeDefaults = async (
+  db: DbClient,
+  loadBaseline: () => Promise<readonly BaselineEntry[]>,
+  manifest: I18nManifestShape,
+): Promise<void> => {
   await db.insert(i18nLocales).values(SEED_LOCALES).onConflictDoNothing();
-  // The namespaces-empty gate runs BEFORE the baseline import so a
+  // The namespaces-empty gate runs BEFORE the baseline load so a
   // populated DB never pays for (or fetches) the seed chunk.
   const rows = await db
     .select({ namespace: i18nNamespaces.namespace })
     .from(i18nNamespaces)
     .limit(1);
   if (rows.length > 0) return;
-  const baselineEntries = await loadBaselineEntries();
+  const baselineEntries = await loadBaseline();
   if (baselineEntries.length === 0) return;
   // Layer build runs once per isolate, so concurrent seeds only come
   // from racing isolates on a shared D1 — the namespaces-empty gate
   // above plus onConflictDoNothing inside syncBaseline keep that safe
   // (worst case: duplicate no-op work, never duplicate rows).
-  await syncBaseline(db, baselineEntries);
+  await syncBaseline(db, baselineEntries, manifest);
 };
 
 /** Retries after the initial seed attempt — exponential backoff,
@@ -137,9 +145,13 @@ export const SEED_RETRY_COOLDOWN_MS = 30_000;
  * for its lifetime. `Effect.tryPromise` surfaces rejections as typed
  * errors so `Effect.retry` sees them.
  */
-const attemptSeed = (db: DbClient) =>
+const attemptSeed = (
+  db: DbClient,
+  loadBaseline: () => Promise<readonly BaselineEntry[]>,
+  manifest: I18nManifestShape,
+) =>
   Effect.tryPromise({
-    try: () => seedRuntimeDefaults(db),
+    try: () => seedRuntimeDefaults(db, loadBaseline, manifest),
     catch: (error) => error,
   }).pipe(
     Effect.retry({
@@ -159,13 +171,22 @@ export const I18nRuntimeLive = Layer.effect(
   I18nRuntime,
   Effect.gen(function* () {
     const db = yield* Db;
+    // Consumer-injected catalog data (manifest + baseline) — absent
+    // means the shipped empty gen defaults. serviceOption keeps the
+    // layer requirement-free: consumers provide I18nCatalogSource via
+    // coreLayers (or any layer upstream of this one).
+    const catalogSource = yield* Effect.serviceOption(I18nCatalogSource);
+    const loadBaseline = Option.isSome(catalogSource)
+      ? catalogSource.value.loadBaseline
+      : loadBaselineEntries;
+    const manifest = manifestFromSource(catalogSource);
     // Seed once per isolate at layer build, with retry. A failure
     // (raced isolate, missing tables in a partial test schema) must
     // not take the runtime down — log, keep serving the
     // sentinel/fallback path, and let the load path re-attempt.
     const seedState = yield* Ref.make<SeedState>({ ok: false, nextAttemptAt: 0 });
     const runSeed = Effect.gen(function* () {
-      const ok = yield* attemptSeed(db).pipe(
+      const ok = yield* attemptSeed(db, loadBaseline, manifest).pipe(
         Effect.as(true),
         Effect.catch((error) =>
           Effect.logWarning(`i18n runtime seed failed: ${String(error)}`).pipe(Effect.as(false)),

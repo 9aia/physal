@@ -58,6 +58,13 @@ export { I18nAdminLive } from "./admin.ts";
 export { I18nRuntime, I18nRuntimeLive, MAX_CACHE_ENTRIES, STAMP_TTL_MS } from "./runtime.ts";
 export { SEED_RETRY_COOLDOWN_MS } from "./runtime.ts";
 export { requestI18n, i18nLayerFor } from "./service.ts";
+export {
+  I18nCatalogSource,
+  defaultI18nManifest,
+  i18nCatalogSourceLive,
+  manifestFromSource,
+  type I18nCatalogSourceShape,
+} from "./source.ts";
 export { catalogSlice, stableSlice } from "./slice.ts";
 export { resolveRequestI18n, DEFAULT_LOCALE } from "./request.ts";
 export {

@@ -38,6 +38,7 @@ import {
 } from "./contract.ts";
 import { replaceDocValue, snapshotUpdate } from "./crdt.ts";
 import { I18nRuntime } from "./runtime.ts";
+import { I18nCatalogSource, manifestFromSource } from "./source.ts";
 import { i18nCrdtUpdates, i18nLocales, i18nMessages, i18nNamespaces } from "./schema.ts";
 import {
   bumpCatalogRevision,
@@ -90,6 +91,10 @@ export const I18nAdminLive = Layer.effect(
     const platformAdmin = yield* PlatformAdmin;
     const permissionsOpt = yield* Effect.serviceOption(Permissions);
     const runtime = yield* I18nRuntime;
+    // Consumer-injected manifest for drift checks — absent means the
+    // shipped empty default (every namespace reads "unrecorded").
+    const catalogSource = yield* Effect.serviceOption(I18nCatalogSource);
+    const manifest = manifestFromSource(catalogSource);
 
     /** Grant check bound to the request Principal; admin allowlist
      * is the fallback when the rbac grant is absent/denied. */
@@ -356,11 +361,11 @@ export const I18nAdminLive = Layer.effect(
               translatedRec[code] = byLocale?.get(code)?.size ?? 0;
             }
             // Manifest drift: the stored hash was snapshotted at
-            // baseline (re)import; compare it to the live
-            // I18N_MANIFEST contract. "" or a namespace with no
+            // baseline (re)import; compare it to the injected
+            // manifest contract. "" or a namespace with no
             // manifest entry means drift is not applicable.
             const manifestHash = m?.manifestHash ?? "";
-            const currentHash = i18nManifestHash(ns);
+            const currentHash = i18nManifestHash(ns, manifest);
             const manifestDrift: NamespaceCoverage["manifestDrift"] =
               currentHash === null || manifestHash === ""
                 ? "unrecorded"

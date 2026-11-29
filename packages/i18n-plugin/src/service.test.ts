@@ -1,10 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import * as Effect from "effect/Effect";
 
 import { GLOBAL_SCOPE, indexMessages, localeChain, type MessageRow } from "../../i18n/src/index.ts";
 
 import { i18nLayerFor, requestI18n } from "./service.ts";
 import type { I18nRuntimeShape } from "./runtime.ts";
+import { I18nCatalogSource } from "./source.ts";
 
 const row = (over: Partial<MessageRow>): MessageRow => ({
   namespace: "app",
@@ -48,8 +49,30 @@ describe("requestI18n", () => {
   it("paramsFor() reads row params then falls back to the manifest", async () => {
     const i18n = requestI18n(runtimeWith([row({})]), GLOBAL_SCOPE, localeChain(["en"], "en"));
     expect(await Effect.runPromise(i18n.paramsFor("app", "title"))).toEqual([{ name: "name" }]);
-    // No row and no manifest entry → empty signature.
+    // No row and no manifest entry → empty signature. The shipped
+    // I18N_MANIFEST is empty, so even "app" has no manifest fallback
+    // unless a consumer injects I18nCatalogSource.
     expect(await Effect.runPromise(i18n.paramsFor("nope", "nope"))).toEqual([]);
+    expect(await Effect.runPromise(i18n.paramsFor("app", "ghost"))).toEqual([]);
+  });
+
+  it("paramsFor() falls back to the injected I18nCatalogSource manifest", async () => {
+    const i18n = requestI18n(runtimeWith([]), GLOBAL_SCOPE, localeChain(["en"], "en"));
+    const source = {
+      manifest: {
+        app: { ghost: { params: [{ name: "who" }] } },
+      },
+      loadBaseline: () => Promise.resolve([]),
+    };
+    const params = await Effect.runPromise(
+      i18n.paramsFor("app", "ghost").pipe(Effect.provideService(I18nCatalogSource, source)),
+    );
+    expect(params).toEqual([{ name: "who" }]);
+    // Manifest hit only covers declared keys — undeclared keys still [].
+    const miss = await Effect.runPromise(
+      i18n.paramsFor("app", "other").pipe(Effect.provideService(I18nCatalogSource, source)),
+    );
+    expect(miss).toEqual([]);
   });
 
   it("reuses the cached namespace list for the same catalog index", async () => {
