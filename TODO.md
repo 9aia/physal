@@ -1,3 +1,4 @@
 # TODO — physal
 
 - [ ] T-001 Wave A: migrate foundation packages (kernel deps first) from ktbhealth/product · pri:high · created:2026-11-29
+- [ ] T-002 Wave B: shell/portal plugins · created:2026-11-29
