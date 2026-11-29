@@ -192,7 +192,7 @@ export type { FontProvidersPageData, FontsPageData } from "./platform-page.tsx";
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "fonts.services": true;
     "fonts.panel": true;

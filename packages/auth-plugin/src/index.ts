@@ -74,7 +74,7 @@ export const plugins: readonly Plugin[] = [authRoutesPlugin, authChromePlugin];
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "auth.routes": true;
     "auth.chrome": true;
@@ -83,7 +83,7 @@ declare module "../../kernel/src/index.ts" {
 
 // Route-registry keys: the path literal must match the
 // `routeContribution` meta above — `Routes.route()` types params off it.
-declare module "../../platform/src/routes.ts" {
+declare module "@physal/framework/platform/routes" {
   interface RouteRegistry {
     "auth.login.admin": "/login/admin";
     "auth.forgot-password": "/forgot-password";

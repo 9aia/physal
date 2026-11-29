@@ -41,7 +41,7 @@ export const formsPagesPlugin = definePlugin({
 export const plugins: readonly Plugin[] = [formsPagesPlugin];
 
 // Compile-time dep registry.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "forms.pages": true;
   }

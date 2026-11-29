@@ -42,7 +42,7 @@ import {
   setPluginEnabledFn,
 } from "./fns.ts";
 
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "test.toggle": true;
   }

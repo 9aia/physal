@@ -413,7 +413,7 @@ export const plugins: readonly Plugin[] = [
 ];
 
 // Compile-time dep registry.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "document-store.tables": true;
     "document-store.services": true;

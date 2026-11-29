@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { authClient } from "../../../auth-better/src/client.ts";
 import { sliceMessages } from "../../../i18n/src/index.ts";
 import type { PageContext } from "../../../kernel/src/index.ts";
-// Type-only: pulls @physal/server-fns' `declare module "../../kernel/src/index.ts"`
+// Type-only: pulls @physal/server-fns' `declare module "@physal/framework/kernel"`
 // ChromeUser augmentation (the `patientOnly` facet read below) into
 // this package's program — erased at compile time, never bundled.
 import type {} from "../../../server-fns/src/index.ts";

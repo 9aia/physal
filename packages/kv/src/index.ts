@@ -152,7 +152,7 @@ export const plugins: readonly Plugin[] = [
 ];
 
 // Compile-time dep registry.
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "kv.tables": true;
     "kv.services": true;

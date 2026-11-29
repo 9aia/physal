@@ -1,5 +1,5 @@
 import { Auth, type SessionUser } from "../../auth/src/index.ts";
-// Type-only: anchors the `declare module "../../kernel/src/index.ts"` ChromeUser
+// Type-only: anchors the `declare module "@physal/framework/kernel"` ChromeUser
 // augmentation below — the module must be imported for TS to resolve
 // the augmentation target. Erased at compile time.
 import type {} from "../../kernel/src/index.ts";
@@ -306,7 +306,7 @@ export interface SessionAccount extends SessionUser {
  * need the facets without a server-fns dep can pull the augmentation
  * with a type-only import.
  */
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface ChromeUser {
     /** True when the account has no doctor side at all — no doctor
      * profile of its own and none delegated to it: a patient

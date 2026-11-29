@@ -24,7 +24,7 @@ import {
   type GraphEdge,
 } from "./logic.ts";
 
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "t.a": true;
     "t.b": true;

@@ -86,7 +86,7 @@ import {
 import { graphFromPlugins } from "../logic.ts";
 import { managerMessages } from "../i18n.ts";
 
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "m.base": true;
     "m.child": true;

@@ -107,7 +107,7 @@ export type { PubSubPublishResult } from "./admin.ts";
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "pubsub.services": true;
     "pubsub.chrome": true;

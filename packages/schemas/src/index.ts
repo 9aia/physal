@@ -117,7 +117,7 @@ export const plugins: readonly Plugin[] = [
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "schemas.tables": true;
     "schemas.services": true;

@@ -39,7 +39,7 @@ vi.mock("./PluginsMapPage.tsx", () => ({
 
 import { PluginsPage, type PluginStateInfo } from "./PluginsPage.tsx";
 
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "v.base": true;
     "v.child": true;

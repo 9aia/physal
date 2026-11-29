@@ -261,7 +261,7 @@ export const plugins: readonly Plugin[] = [
   credentialsPanelPlugin,
 ];
 
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "credentials.services": true;
     "credentials.chrome": true;

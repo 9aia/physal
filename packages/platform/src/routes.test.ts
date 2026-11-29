@@ -15,7 +15,7 @@ import {
 
 // Local RouteRegistry augmentation — the same `declare module` contract
 // plugins use; proves key typing + `:param` inference end to end.
-declare module "../../platform/src/routes.ts" {
+declare module "@physal/framework/platform/routes" {
   interface RouteRegistry {
     "test.detail": "/test/:id";
     "test.pair": "/test/:tenant/:id";

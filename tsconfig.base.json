@@ -10,6 +10,8 @@
     "strict": true,
     "jsx": "react-jsx",
     "paths": {
+      "@physal/framework/kernel": ["./packages/kernel/src/index.ts"],
+      "@physal/framework/platform/routes": ["./packages/platform/src/routes.ts"],
       "@physal/framework/ui": ["./packages/ui/src/index.ts"],
       "@physal/framework/ui/react": ["./packages/ui/react/src/index.ts"],
       "@physal/framework/ui/vue": ["./packages/ui/vue/src/index.ts"],

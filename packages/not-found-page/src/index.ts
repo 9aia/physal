@@ -22,7 +22,7 @@ export const plugins: readonly Plugin[] = [notFoundPagePlugin];
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "not-found-page.boundary": true;
   }

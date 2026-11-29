@@ -141,7 +141,7 @@ export const plugins: readonly Plugin[] = [siteBuilderPanelPlugin];
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "site-builder.panel": true;
   }
@@ -149,7 +149,7 @@ declare module "@physal/kernel" {
 
 // Route-registry keys: the path literal must match the
 // `routeContribution` meta above — `Routes.route()` types params off it.
-declare module "@physal/platform/routes" {
+declare module "@physal/framework/platform/routes" {
   interface RouteRegistry {
     "site-builder.page.edit": "/platform/pages/:id/edit";
     "site-builder.layout.edit": "/platform/layouts/:id/edit";

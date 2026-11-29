@@ -375,7 +375,7 @@ export const plugins: readonly Plugin[] = [
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "invites.tables": true;
     "invites.services": true;
@@ -385,7 +385,7 @@ declare module "@physal/kernel" {
 
 // Route-registry key: the path literal must match the
 // `routeContribution` meta above — `Routes.route()` types params off it.
-declare module "@physal/platform/routes" {
+declare module "@physal/framework/platform/routes" {
   interface RouteRegistry {
     "invites.index": "/invite";
   }

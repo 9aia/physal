@@ -25,7 +25,7 @@ import {
 
 // Test-only ids registered for the PluginId type — the runtime registry
 // is whatever `plugins` array the layer is built with.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "test.dep": true;
     "test.main": true;

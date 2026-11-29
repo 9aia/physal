@@ -5,7 +5,7 @@ import { discoverPlugins, orderPlugins } from "./index.ts";
 
 // Dep ids are checked against PluginRegistry at compile time; the test
 // program declares the ids it uses so the fixtures typecheck.
-declare module "../../kernel/src/index.ts" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     a: true;
     b: true;

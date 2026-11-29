@@ -112,7 +112,7 @@ export const plugins: readonly Plugin[] = [managerChromePlugin, managerPanelPlug
 
 // Compile-time dep registry: ids declared here are referenceable in
 // requiredDeps/optionalDeps of any plugin that imports this module.
-declare module "@physal/kernel" {
+declare module "@physal/framework/kernel" {
   interface PluginRegistry {
     "manager.chrome": true;
     "manager.panel": true;
@@ -121,7 +121,7 @@ declare module "@physal/kernel" {
 
 // Route-registry key: the path literal must match the page
 // descriptor's `path`/`routeKey` above.
-declare module "@physal/platform/routes" {
+declare module "@physal/framework/platform/routes" {
   interface RouteRegistry {
     "manager.routes": "/platform/routes";
   }

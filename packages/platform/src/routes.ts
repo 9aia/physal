@@ -33,7 +33,7 @@ import {
  * Compile-time key typing follows the `PluginRegistry` pattern
  * (@physal/kernel core.ts): each plugin augments
  *
- *   declare module "../../platform/src/routes.ts" {
+ *   declare module "@physal/framework/platform/routes" {
  *   	interface RouteRegistry { "my.route": "/my/path/:id" }
  *   }
  *
@@ -50,7 +50,7 @@ import {
  */
 
 /** Registry of route keys known at compile time — augmented per plugin
- * via `declare module "../../platform/src/routes.ts"`. Values are path
+ * via `declare module "@physal/framework/platform/routes"`. Values are path
  * templates (":param" segments, optional trailing "/*"). */
 export interface RouteRegistry {}
 
