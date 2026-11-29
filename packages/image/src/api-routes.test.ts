@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
 import {
   installServerFnRuntime,
@@ -9,7 +9,7 @@ import {
 
 vi.mock("@tanstack/react-start/server", () => reactStartServerMock());
 
-import { vi } from "vitest";
+import { vi } from "vite-plus/test";
 
 import * as Layer from "effect/Layer";
 import * as ManagedRuntime from "effect/ManagedRuntime";

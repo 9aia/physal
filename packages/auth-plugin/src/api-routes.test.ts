@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
 import type { CaptchaVerifier } from "../../captcha/src/index.ts";
 import { setServerRuntime, type ServerRuntime } from "../../server-fns/src/index.ts";

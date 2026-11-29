@@ -1,4 +1,4 @@
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { Command, Query, QueryBus } from "@effect-server-utils/cqrs";
 import { Auth } from "../../auth/src/index.ts";

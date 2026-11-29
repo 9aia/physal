@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { exportDek } from "../../crypto/src/aead.ts";
 import { makeKeyring, memoryStore } from "../../crypto/src/keyring.ts";

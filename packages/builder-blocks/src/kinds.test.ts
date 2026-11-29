@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { assertSchema } from "../../json-schema/src/index.ts";
 
 import { BUILDER_BLOCK_KINDS } from "./kinds.tsx";

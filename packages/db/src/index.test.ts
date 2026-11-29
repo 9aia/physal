@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { Binding, Db, makeDb } from "./index.ts";
 import { makeD1 } from "./testing.ts";

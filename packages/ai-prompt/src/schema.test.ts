@@ -1,5 +1,5 @@
 import { getTableConfig } from "drizzle-orm/sqlite-core/utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { groups } from "../../groups/src/schema.ts";
 import { aiPrompt } from "./schema.ts";

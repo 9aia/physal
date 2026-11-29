@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import * as Effect from "effect/Effect";
 
 import {
@@ -159,7 +159,7 @@ describe("newRequestId", () => {
   });
 
   it("falls back to a random id when crypto.randomUUID is unavailable", async () => {
-    const { vi } = await import("vitest");
+    const { vi } = await import("vite-plus/test");
     vi.stubGlobal("crypto", {});
     try {
       const { newRequestId } = await import("./context.ts");

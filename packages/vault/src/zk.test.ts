@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 const mocks = vi.hoisted(() => ({
   vaultDevicesFn: vi.fn(async () => [{ wrapPublicKey: "pub", status: "approved" }]),

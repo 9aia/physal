@@ -12,7 +12,7 @@
     "./schema": "./src/schema.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.1",
@@ -22,7 +22,6 @@
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.10.2",
     "better-sqlite3": "^13.0.3",
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

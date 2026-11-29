@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { classifyDispatchTarget, type PageDataResult } from "./dispatch.ts";
 import type { PortalInstanceEntry } from "./pages.ts";

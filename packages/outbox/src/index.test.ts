@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { makeTestDb } from "../../db-testing/src/index.ts";
 import { outbox } from "../../db/src/schema.ts";

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 // Puck's dnd-kit deps touch ResizeObserver/matchMedia at import time —
 // hoisted so the stubs exist before editor-page.tsx evaluates.

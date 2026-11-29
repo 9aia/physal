@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vite-plus/test";
 
 import { Principal } from "../../authz/src/index.ts";
 import { Db, makeDb } from "../../db/src/index.ts";

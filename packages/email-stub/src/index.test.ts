@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { Email } from "../../email/src/index.ts";
 import { makeStubEmailSender, StubEmailLive, stubEmailDriver } from "./index.ts";

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
 import { Command, EventBus, makeEventBus, Query } from "@effect-server-utils/cqrs";
 import { Principal } from "../../authz/src/index.ts";

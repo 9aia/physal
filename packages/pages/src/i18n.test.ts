@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { i18nMessagesFor, isPagesLocale, pagesMessages, PAGES_LOCALES } from "./i18n.ts";
 

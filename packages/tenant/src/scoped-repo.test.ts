@@ -3,7 +3,7 @@ import { integer, SQLiteSyncDialect, text } from "drizzle-orm/sqlite-core";
 import * as Effect from "effect/Effect";
 import { Tracer } from "effect";
 import * as Layer from "effect/Layer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { Db, makeDb, type DbClient, type SqlDatabase } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";

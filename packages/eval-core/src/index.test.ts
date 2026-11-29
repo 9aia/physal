@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import * as evalCore from "./index.ts";
 import type { ConfSegment, EditList, EvalAnswer, EvalQuestion, RunRecord } from "./schema.ts";

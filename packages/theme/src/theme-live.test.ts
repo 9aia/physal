@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 
 // A mutable stand-in lets one seed test exercise the null fonts/brand
 // arms of seedDefaultTheme without disturbing the real KTB default

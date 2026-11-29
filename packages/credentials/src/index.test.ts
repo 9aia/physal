@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { ApiKeys, type ApiKeyRow } from "../../auth/src/index.ts";
 import { Forbidden, Principal } from "../../authz/src/index.ts";

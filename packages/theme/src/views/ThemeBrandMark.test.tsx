@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { KTB_DEFAULT_THEME } from "../default-theme.ts";
 import type { ResolvedTheme } from "../types.ts";

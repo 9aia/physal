@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vite-plus/test";
 
 import { makeEventBus, EventBus } from "@effect-server-utils/cqrs";
 import { Db, makeDb } from "../../db/src/index.ts";

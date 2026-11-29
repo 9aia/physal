@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const cookies = vi.hoisted(() => ({ set: vi.fn(), delete: vi.fn() }));
 vi.mock("@tanstack/react-start/server", () => ({

@@ -1,7 +1,7 @@
 import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Option from "effect/Option";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { makeDb, type DbClient } from "../../../db/src/index.ts";
 import { makeTestD1 } from "../../../db-testing/src/index.ts";

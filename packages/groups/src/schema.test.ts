@@ -1,5 +1,5 @@
 import { getTableConfig } from "drizzle-orm/sqlite-core/utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { groupMembers, groups } from "../../db/src/schema.ts";
 

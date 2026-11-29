@@ -1,4 +1,4 @@
-import { describe, expect, it, vi, afterEach } from "vitest";
+import { describe, expect, it, vi, afterEach } from "vite-plus/test";
 import * as Effect from "effect/Effect";
 import * as Logger from "effect/Logger";
 

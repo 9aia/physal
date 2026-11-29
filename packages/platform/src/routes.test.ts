@@ -1,4 +1,4 @@
-import { describe, expect, expectTypeOf, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vite-plus/test";
 import type { Page, Plugin } from "../../kernel/src/index.ts";
 import { definePlugin } from "../../kernel/src/index.ts";
 import * as Effect from "effect/Effect";

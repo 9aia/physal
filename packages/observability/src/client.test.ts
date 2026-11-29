@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from "vite-plus/test";
 
 import { initClientTelemetry, instrumentRouter } from "./client.ts";
 import type { ClientTelemetryEvent } from "./ingest.ts";

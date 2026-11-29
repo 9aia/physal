@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import type { MiddlewareRouteInfo, PanelPageContext } from "../../kernel/src/index.ts";
 import type { MiddlewareStageRow } from "../../platform/src/middleware.ts";

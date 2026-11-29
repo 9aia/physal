@@ -1,6 +1,6 @@
 import { brotliCompressSync } from "node:zlib";
 
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import {
   FALLBACK_FONT_METRICS,

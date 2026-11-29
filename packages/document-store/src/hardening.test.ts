@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vite-plus/test";
 
 import { Db, makeDb } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";

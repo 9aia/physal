@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import { Forbidden } from "../../authz/src/index.ts";
 import { Tenant, type TenantRole } from "../../tenant/src/index.ts";

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { asImageElementValue, IMAGE_FITS, isImageFit } from "./value.ts";
 

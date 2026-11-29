@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
 import { getTableConfig } from "drizzle-orm/sqlite-core/utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { makeDb } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { applyColorScheme, COLOR_SCHEMES, readColorScheme } from "./scheme.ts";
 import { THEME_SCHEME_COOKIE } from "./types.ts";

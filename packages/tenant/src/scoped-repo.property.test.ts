@@ -2,7 +2,7 @@ import { and, eq, isNotNull, isNull, or, type SQL } from "drizzle-orm";
 import { integer, text } from "drizzle-orm/sqlite-core";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { Db, makeDb, type DbClient } from "../../db/src/index.ts";
 import { makeTestD1 } from "../../db-testing/src/index.ts";

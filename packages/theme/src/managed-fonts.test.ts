@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import type { FontCatalogFamily } from "../../fonts/src/catalog.ts";
 import { makeDb, type SqlDatabase } from "../../db/src/index.ts";

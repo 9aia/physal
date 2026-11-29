@@ -1,6 +1,6 @@
 import { brotliCompressSync } from "node:zlib";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { parseFontVariations } from "./font-variations.ts";
 

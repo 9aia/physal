@@ -3,7 +3,7 @@
 // resolve back to vitest — the expects are inside real test blocks.
 import { integer, text } from "drizzle-orm/sqlite-core";
 import * as Effect from "effect/Effect";
-import { expect, vi } from "vitest";
+import { expect, vi } from "vite-plus/test";
 
 import type { SqlDatabase } from "../../db/src/index.ts";
 
@@ -31,7 +31,7 @@ const collected = vi.hoisted(() => ({
 }));
 
 vi.mock("vitest", async (importOriginal) => {
-  const mod = await importOriginal<typeof import("vitest")>();
+  const mod = await importOriginal<typeof import("vite-plus/test")>();
   return {
     ...mod,
     describe: (name: string, fn: () => void) => {
@@ -46,7 +46,7 @@ vi.mock("vitest", async (importOriginal) => {
 
 // The mocked module's describe/it only record registrations; our own
 // specs need the real ones, hence importActual.
-const { describe, it } = await vi.importActual<typeof import("vitest")>("vitest");
+const { describe, it } = await vi.importActual<typeof import("vite-plus/test")>("vitest");
 
 const docs = tenantTable("harness_probe_docs", {
   id: integer().primaryKey({ autoIncrement: true }),

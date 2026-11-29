@@ -13,7 +13,7 @@
     "./export-port": "./src/export-port.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.46",
@@ -21,7 +21,6 @@
     "effect": "4.1.2"
   },
   "devDependencies": {
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

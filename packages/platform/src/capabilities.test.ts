@@ -1,5 +1,5 @@
 import type { Plugin } from "../../kernel/src/index.ts";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import {
   collectEventTopicDeclarations,
   collectJobKindDeclarations,

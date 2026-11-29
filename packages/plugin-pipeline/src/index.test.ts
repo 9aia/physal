@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { definePlugin, type Plugin } from "../../kernel/src/index.ts";
 import type { OrchestrationKind, OrchestrationPack } from "../../orchestrator/src/index.ts";

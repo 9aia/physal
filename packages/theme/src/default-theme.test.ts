@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { KTB_DEFAULT_THEME } from "./default-theme.ts";
 import { deriveThemeTokens } from "./palette.ts";

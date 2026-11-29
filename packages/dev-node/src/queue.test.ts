@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 import Database from "better-sqlite3";
 import { queueTransportContract } from "../../queues-port/src/testing.ts";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 import { makeLocalQueue, type LocalQueueHandler, type LocalQueueMessage } from "./queue.ts";
 

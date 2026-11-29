@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vite-plus/test";
 
 import { DoctorProfiles, type DoctorProfile } from "../../server-fns/src/index.ts";
 import {

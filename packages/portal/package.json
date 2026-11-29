@@ -13,7 +13,7 @@
     "./views": "./src/views/index.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "@tanstack/react-router": "1.170.46",
@@ -29,8 +29,7 @@
     "@types/react-dom": "^19.2.0",
     "jsdom": "^31.0.0",
     "react-dom": "^19.2.0",
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   },
   "peerDependencies": {
     "react": "^19.2.0"

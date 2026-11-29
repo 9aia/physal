@@ -11,7 +11,7 @@
     ".": "./src/index.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "better-sqlite3": "^13.0.3"
@@ -19,7 +19,6 @@
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.10.2",
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

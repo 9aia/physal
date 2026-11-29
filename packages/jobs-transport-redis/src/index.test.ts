@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 
 import type { JobEnvelope } from "../../jobs-port/src/index.ts";
 import { queueTransportContract } from "../../queues-port/src/testing.ts";

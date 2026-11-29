@@ -3,7 +3,7 @@ import { makeTestD1 } from "../../db-testing/src/index.ts";
 import { makeDb } from "../../db/src/index.ts";
 
 import { insertScheduledJob } from "../../scheduler-port/src/index.ts";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { notifySchedulerDo, SchedulerDo } from "./index.ts";
 
 /** In-memory DO storage fake. */

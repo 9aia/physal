@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { THEME_SCHEME_COOKIE } from "../types.ts";
 import { ColorSchemeToggle } from "./ColorSchemeToggle.tsx";

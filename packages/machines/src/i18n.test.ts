@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { i18nMessagesFor, MACHINE_LOCALES, machineMessages } from "./i18n.ts";
 

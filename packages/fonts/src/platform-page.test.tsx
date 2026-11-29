@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 
 const fns = vi.hoisted(() => ({
   createFontProviderFn: vi.fn<(...args: never[]) => Promise<unknown>>(),

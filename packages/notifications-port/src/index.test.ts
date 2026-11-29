@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { Event } from "@effect-server-utils/cqrs";
 import * as Schema from "effect/Schema";
 

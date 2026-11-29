@@ -27,3 +27,4 @@ project/
 .env
 .env.*
 !.env.example
+.vitest/

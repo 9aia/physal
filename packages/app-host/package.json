@@ -13,7 +13,7 @@
     "./server": "./src/server.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "@effect-server-utils/cqrs": "0.1.0-beta.10",
@@ -23,7 +23,6 @@
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

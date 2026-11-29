@@ -2,7 +2,7 @@ import { brotliCompressSync } from "node:zlib";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { findTable } from "./font-metrics.ts";
 import { woff2ToSfnt } from "./woff2-sfnt.ts";

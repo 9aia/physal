@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vite-plus/test";
 
 import { makeSqliteDatabase, type SqliteDatabase } from "./index.ts";
 import { listMigrations, migrateSqliteFile, runMigrations } from "./migrate.ts";

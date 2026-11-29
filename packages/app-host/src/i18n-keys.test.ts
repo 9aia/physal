@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import type { Plugin } from "../../kernel/src/index.ts";
 
 import { collectI18nKeys } from "./i18n-keys.ts";

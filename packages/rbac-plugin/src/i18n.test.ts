@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { BASE_LOCALE, isRbacLocale, RBAC_LOCALES, rbacMessages, i18nMessagesFor } from "./i18n.ts";
 

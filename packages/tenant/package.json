@@ -14,14 +14,13 @@
     "./testing": "./src/testing.ts"
   },
   "scripts": {
-    "test": "vitest run"
+    "test": "vp test run"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.1",
     "effect": "4.1.2"
   },
   "devDependencies": {
-    "typescript": "^6.0.2",
-    "vitest": "5.1.0"
+    "typescript": "^6.0.2"
   }
 }

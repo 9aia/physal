@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import type { BoundaryContribution, Plugin } from "../../kernel/src/index.ts";
 
 import { collectBoundaries, selectErrorBoundary, selectNotFoundBoundary } from "./boundaries.ts";

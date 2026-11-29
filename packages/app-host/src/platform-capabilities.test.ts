@@ -4,7 +4,7 @@ import type {
   JobKindDeclaration,
   SchedulableDeclaration,
 } from "../../platform/src/capabilities.ts";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import {
   compileSchedulableValidators,

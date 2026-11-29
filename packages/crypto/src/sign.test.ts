@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { b64uToBytes, bytesToB64u, CryptoFormatError } from "./encoding.ts";
 import {

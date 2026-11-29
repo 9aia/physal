@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { f, type Fields } from "./fields.ts";
 import { isJson, validateDocumentData } from "./validate.ts";

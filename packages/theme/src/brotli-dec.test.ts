@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { brotliCompressSync } from "node:zlib";
 
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import { brotliInflate, resolveBrotliDecoder } from "./brotli-dec.ts";
 

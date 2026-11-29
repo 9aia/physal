@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 
 import type { PluginContribution } from "./core.ts";
 import type { Plugin } from "./contributions.ts";
