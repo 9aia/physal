@@ -118,6 +118,21 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/app-host": {
+      "name": "@physal/app-host",
+      "version": "0.1.0",
+      "dependencies": {
+        "@effect-server-utils/cqrs": "0.1.0-beta.10",
+        "@tanstack/react-router": "1.170.46",
+        "effect": "4.1.2",
+        "react": "^19.2.0",
+      },
+      "devDependencies": {
+        "@types/react": "^19.2.0",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/arch-lint": {
       "name": "@physal/arch-lint",
       "version": "0.1.0",
@@ -2235,6 +2250,8 @@
     "@physal/ai-prompt": ["@physal/ai-prompt@workspace:packages/ai-prompt"],
 
     "@physal/api": ["@physal/api@workspace:packages/api"],
+
+    "@physal/app-host": ["@physal/app-host@workspace:packages/app-host"],
 
     "@physal/arch-lint": ["@physal/arch-lint@workspace:packages/arch-lint"],
 
