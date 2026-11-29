@@ -14,10 +14,10 @@ composition is declared in `physal.config.ts`, built by the
 Create `physal.config.ts` at your app root:
 
 ```ts
-import { definePhysalConfig } from "@physal/config";
+import { definePhysalConfig } from "@physal/framework/config";
 
 export default definePhysalConfig({
-  plugins: ["@physal/plugin-auth"],
+  plugins: ["@physal/framework/plugin-auth"],
   localPlugins: "./plugins/<name>/src/index.ts",
 });
 ```
@@ -31,7 +31,7 @@ repo — they join the same registry.
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import { physal } from "@physal/vite";
+import { physal } from "@physal/framework/vite";
 
 export default defineConfig({
   plugins: [physal()],

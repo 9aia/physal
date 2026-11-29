@@ -48,14 +48,20 @@ directory automatically.
 never resolved or bundled. Local plugins keep the ergonomics of a
 glob without giving up explicitness for published ones.
 
-## Multi-package `@physal/*` over one bundled package
+## One distribution package (`@physal/framework`) over per-package git deps
 
-**Decision:** workspace packages with granular exports and
-`"sideEffects": false`, distributed via git-tag deps.
+**Decision:** the repo distributes as a single package — root
+`package.json` (`@physal/framework`) whose `exports` map covers every
+`packages/<name>` subpath. Consumers install one git-tag dep and
+import `@physal/framework/<name>`.
 
-**Alternatives:** single `@physal/framework` bundle.
+**Alternatives:** per-package `@physal/*` git-tag deps; npm
+registry publishing; per-package tarballs on release assets.
 
-**Consequence:** consumers pay only for what they import; packages
-version independently. Cost: interdependent git-tag installs must
-be proven (Phase 0 smoke test) since `workspace:*` doesn't survive
-publishing untouched.
+**Consequence:** proven to work with bun/npm git deps today (the
+Phase-0 smoke test showed workspace members are NOT resolvable via
+`github:` deps — oven-sh/bun#15506). One version for the whole
+framework; `"sideEffects": false` + granular subpath exports keep
+tree-shaking honest. If per-package versioning is ever needed, the
+escape hatch is registry publishing — import specifiers would move
+from `@physal/framework/<name>` to `@physal/<name>`.

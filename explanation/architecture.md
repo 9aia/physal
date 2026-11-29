@@ -10,7 +10,7 @@ i18n, and runtime wiring — with only the listed plugins bundled.
 ```
 physal.config.ts          consumer's single source of truth
         │
-        ├─ @physal/vite   dev/build: emit .physal/*.gen.ts +
+        ├─ @physal/framework/vite   dev/build: emit .physal/*.gen.ts +
         │                 virtual:physal/* runtime modules
         ├─ physal gen     same emitters, outside Vite (CI, tsc,
         │                 drizzle-kit, vitest, jobs worker)
@@ -29,9 +29,9 @@ physal.config.ts          consumer's single source of truth
 - **Plugins** (`packages/plugin-*`) — registry citizens contributing
   schema/services/routes/nav/chrome/pages. Generic only: no product
   domain, no foreign-org imports.
-- **UI** (`@physal/ui` + `apps/storybook`) — the design system;
+- **UI** (`@physal/framework/ui` + `apps/storybook`) — the design system;
   consumers theme it, they don't fork it.
-- **Codegen** (`@physal/codegen`) — real `.physal/*.gen.ts` files so
+- **Codegen** (`@physal/framework/codegen`) — real `.physal/*.gen.ts` files so
   non-Vite tools (drizzle-kit, tsc, vitest) see the same graph.
 
 ## Tree-shaking boundary

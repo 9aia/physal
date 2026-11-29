@@ -33,8 +33,8 @@ tooling that never starts a dev server.
 
 ## Notes
 
-- `physal gen` and the `@physal/vite` plugin share the same
-  emitters (`@physal/codegen`) — output is identical either way.
+- `physal gen` and the `@physal/framework/vite` plugin share the same
+  emitters (`@physal/framework/codegen`) — output is identical either way.
 - Schema, i18n, and route-type emitters join this pipeline as the
   corresponding plugin families land.
 

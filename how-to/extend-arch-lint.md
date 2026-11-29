@@ -5,7 +5,7 @@ ones (e.g. "no clinical imports", "apps may import plugins/*").
 
 ## Prerequisites
 
-- `@physal/arch-lint` installed (lands with the arch-lint package;
+- `@physal/framework/arch-lint` installed (lands with the arch-lint package;
   until then the rule set lives in this repo's gate scripts)
 
 ## Steps
@@ -13,7 +13,7 @@ ones (e.g. "no clinical imports", "apps may import plugins/*").
 1. Import the physal preset in your lint config:
 
    ```ts
-   import { arch } from "@physal/arch-lint";
+   import { arch } from "@physal/framework/arch-lint";
 
    export default arch.physal({
      // consumer overrides, e.g. the composition-root carve-out

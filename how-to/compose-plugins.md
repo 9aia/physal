@@ -18,9 +18,9 @@ repo-local plugins, and understand how ordering and deps resolve.
    ```ts
    export default definePhysalConfig({
      plugins: [
-       "@physal/plugin-auth",
-       "@physal/plugin-rbac",
-       "@physal/plugin-audit",
+       "@physal/framework/plugin-auth",
+       "@physal/framework/plugin-rbac",
+       "@physal/framework/plugin-audit",
      ],
    });
    ```

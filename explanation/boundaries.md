@@ -8,11 +8,11 @@ What physal owns — and what it deliberately doesn't.
 - Generic infra ports and adapters (db, auth, email, jobs, i18n,
   observability, crypto…).
 - Generic plugins — anything not tied to a product domain.
-- `@physal/ui` and its storybook.
+- `@physal/framework/ui` and its storybook.
 - Codegen (`physal gen`, `.physal/*.gen.ts`) and the `physal()`
   Vite plugin.
 - Host harnesses (`apps/web`, `apps/cli`, `apps/storybook`).
-- `@physal/arch-lint` — the generic boundary ruleset.
+- `@physal/framework/arch-lint` — the generic boundary ruleset.
 
 ## Doesn't own
 

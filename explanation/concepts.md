@@ -20,7 +20,7 @@ Domain vocabulary used across physal docs and code.
 - **Composition root** — the generated module that builds the app
   from the registry (`.physal/composition.gen.ts` +
   `virtual:physal/*`).
-- **physal()** — the Vite plugin factory from `@physal/vite`.
+- **physal()** — the Vite plugin factory from `@physal/framework/vite`.
 - **physal gen** — the CLI verb that runs the same emitters as the
   Vite plugin outside a dev server.
 - **.physal/** — the generated-file directory (`plugins.gen.ts`,
