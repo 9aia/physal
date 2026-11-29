@@ -42,7 +42,8 @@ for (const dir of dirs) {
     if (key === ".") continue;
     const target = typeof exp[key] === "string" ? exp[key] : exp[key]?.default;
     if (typeof target !== "string" || !target.startsWith("./src/")) continue;
-    entries[`./${dir}${key}`] = `./packages/${dir}/${target}`;
+    entries[`./${dir}${key.replace(/^\./, "")}`] =
+      `./packages/${dir}/${target.replace(/^\.\//, "")}`;
   }
 }
 
