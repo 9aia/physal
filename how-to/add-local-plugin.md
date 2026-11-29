@@ -5,7 +5,7 @@ Goal: write a plugin that lives in your app repo (not published as
 
 ## Prerequisites
 
-- A physal app per [the tutorial](/tutorials/first-app)
+- A physal app per [the tutorial](/tutorials/getting-started)
 
 ## Steps
 

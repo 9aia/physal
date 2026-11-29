@@ -14,7 +14,7 @@ by construction.
 
 ## Where to start
 
-- New here? → [Your first physal app](/tutorials/first-app)
+- New here? → [Your first physal app](/tutorials/getting-started)
 - Want a task done? → [How-to guides](/how-to/compose-plugins)
 - Understanding the design? → [Architecture](/explanation/architecture)
 - Looking something up? → [Reference](/reference/packages)

@@ -14,7 +14,7 @@ export default defineConfig({
     search: { provider: "local" },
     nav: [
       { text: "9aia", link: "https://9aia.com", target: "_blank" },
-      { text: "Getting Started", link: "/tutorials/first-app" },
+      { text: "Getting Started", link: "/tutorials/getting-started" },
       { text: "Explanation", link: "/explanation/architecture" },
       { text: "Reference", link: "/reference/packages" },
       {
@@ -28,7 +28,7 @@ export default defineConfig({
     sidebar: [
       {
         text: "Tutorials",
-        items: [{ text: "Your first physal app", link: "/tutorials/first-app" }],
+        items: [{ text: "Your first physal app", link: "/tutorials/getting-started" }],
       },
       {
         text: "How-to",

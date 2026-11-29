@@ -5,7 +5,7 @@ repo-local plugins, and understand how ordering and deps resolve.
 
 ## Prerequisites
 
-- A physal app scaffolded per [the tutorial](/tutorials/first-app)
+- A physal app scaffolded per [the tutorial](/tutorials/getting-started)
 
 ## Steps
 
