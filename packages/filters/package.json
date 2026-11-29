@@ -1,0 +1,22 @@
+{
+  "name": "@physal/filters",
+  "version": "0.1.0",
+  "private": false,
+  "files": [
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "effect": "4.1.2"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}

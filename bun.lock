@@ -296,6 +296,16 @@
         "typescript": "^6.0.2",
       },
     },
+    "packages/calendar-google": {
+      "name": "@physal/calendar-google",
+      "version": "0.1.0",
+      "dependencies": {
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+      },
+    },
     "packages/captcha": {
       "name": "@physal/captcha",
       "version": "0.1.0",
@@ -597,6 +607,16 @@
       "version": "0.1.0",
       "devDependencies": {
         "effect": "4.1.2",
+        "typescript": "^6.0.2",
+      },
+    },
+    "packages/filters": {
+      "name": "@physal/filters",
+      "version": "0.1.0",
+      "dependencies": {
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
         "typescript": "^6.0.2",
       },
     },
@@ -2166,6 +2186,8 @@
 
     "@physal/calendar": ["@physal/calendar@workspace:packages/calendar"],
 
+    "@physal/calendar-google": ["@physal/calendar-google@workspace:packages/calendar-google"],
+
     "@physal/captcha": ["@physal/captcha@workspace:packages/captcha"],
 
     "@physal/captcha-stub": ["@physal/captcha-stub@workspace:packages/captcha-stub"],
@@ -2215,6 +2237,8 @@
     "@physal/error-page": ["@physal/error-page@workspace:packages/error-page"],
 
     "@physal/eval-core": ["@physal/eval-core@workspace:packages/eval-core"],
+
+    "@physal/filters": ["@physal/filters@workspace:packages/filters"],
 
     "@physal/flows": ["@physal/flows@workspace:packages/flows"],
 

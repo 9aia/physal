@@ -1,6 +1,12 @@
 import * as Context from "effect/Context";
 import * as Layer from "effect/Layer";
 import type { Driver } from "../../driver-framework/src/index.ts";
+import {
+  evaluateFilter,
+  type FilterAccessors,
+  type FilterAnd,
+  type FilterExpr,
+} from "../../filters/src/index.ts";
 
 /**
  * @physal/calendar — the external-calendar sync port. Provider
@@ -9,11 +15,16 @@ import type { Driver } from "../../driver-framework/src/index.ts";
  * `appointments` table stays the source of truth for consult links and
  * statuses — adapters only mirror/sync.
  *
- * PHI contract (LGPD — see proposal-0008 cautions): nothing crossing
- * this port may carry clinical data or full patient names. Titles are
- * initials or a generic label plus the internal appointment id; the
- * doctor's own calendar already implies the rest. Adapters that leak
- * PHI are contract violations, not configuration choices.
+ * PHI contract (LGPD): the direction
+ * matters. Events the host writes to a provider may never carry clinical
+ * data or full patient names — titles are initials or a generic label
+ * plus the internal appointment id; the doctor's own calendar already
+ * implies the rest. Provider events read inbound are user-authored data
+ * and may already contain names or other sensitive text. That inbound
+ * text may cross the port only transiently for the connected owner's
+ * import/sync flow: consumers must not persist it, log it, send it to
+ * analytics/LLMs, or expose it beyond that owner. Adapters that leak
+ * PHI outbound are contract violations, not configuration choices.
  */
 
 /** What the local system asks an adapter to materialize as an event. */
@@ -26,6 +37,23 @@ export interface ExternalEventDraft {
   readonly description?: string;
 }
 
+/** Bounded read options for one-shot imports. Continuous synchronization
+ * uses {@link ExternalCalendar.syncEvents} instead — providers commonly
+ * forbid mixing delta tokens with date filters. */
+export interface CalendarListQuery {
+  /** Lower bound for events overlapping the window. */
+  readonly from?: Date;
+  /** Upper bound for events overlapping the window. */
+  readonly to?: Date;
+  /** Expand recurring series into instances when the provider can. */
+  readonly expandRecurring?: boolean;
+  /** Provider-agnostic filter (@physal/filters AST) over the canonical
+   * field vocabulary in {@link calendarEventAccessors}. Adapters push
+   * what the provider honors natively and evaluate the residual
+   * locally — callers never need to know which side did what. */
+  readonly filter?: FilterExpr;
+}
+
 /** Wire shape of an event read from or written to a provider. */
 export interface ExternalCalendarEvent extends ExternalEventDraft {
   /** Provider-side event id — stored on the appointment row. */
@@ -36,7 +64,106 @@ export interface ExternalCalendarEvent extends ExternalEventDraft {
   readonly etag?: string;
   /** "cancelled" when the provider tombstones instead of deleting. */
   readonly status?: "confirmed" | "cancelled";
+  /** Date-only event — imports normally treat these as blocks, not consults. */
+  readonly allDay?: boolean;
   readonly updatedAt?: Date;
+  /** Free-text place as the provider stores it — no geo normalization
+   * exists across providers, so filtering is textual. */
+  readonly location?: string;
+  /** Attendee emails and display names, flattened — the canonical
+   * `attendee` filter field matches against either. */
+  readonly attendees?: readonly string[];
+  /** Provider-opaque event kind (Google: default/birthday/focusTime/
+   * outOfOffice/workingLocation/fromGmail); the port never enumerates. */
+  readonly eventType?: string;
+  /** Busy semantics — "opaque" blocks time, "transparent" does not. */
+  readonly transparency?: string;
+  /** Organizer email or display name when the provider exposes one. */
+  readonly organizer?: string;
+  /** Provider key=value metadata (Google extendedProperties, shared
+   * merged under private). Backs the `property.<key>` filter fields. */
+  readonly properties?: Readonly<Record<string, string>>;
+}
+
+/**
+ * Canonical filter field vocabulary for calendar events — one accessor
+ * map shared by adapters (residual evaluation) and consumers (local
+ * evaluation), so a filter means the same thing on both sides of the
+ * pushdown partition:
+ *
+ * - `title`, `description`, `location`, `organizer`, `eventType`,
+ *   `transparency` — scalar string fields
+ * - `startsAt`, `endsAt` — ordering operators compare ISO instants
+ * - `attendee` — array-valued: `contains` matches any email/display name
+ * - `text` — the free-text field: array of every searchable surface
+ *   (title, description, location, attendees, organizer), mirroring
+ *   what provider-native full-text params (Google `q`) scan
+ * - `property.<key>` — extended property lookup by key
+ */
+export const calendarEventAccessors: FilterAccessors<ExternalCalendarEvent> = {
+  title: (e) => e.title,
+  description: (e) => e.description,
+  location: (e) => e.location,
+  organizer: (e) => e.organizer,
+  eventType: (e) => e.eventType,
+  transparency: (e) => e.transparency,
+  startsAt: (e) => e.startsAt,
+  endsAt: (e) => e.endsAt,
+  attendee: (e) => e.attendees ?? [],
+  text: (e) =>
+    [e.title, e.description, e.location, e.organizer, ...(e.attendees ?? [])].filter(
+      (v): v is string => typeof v === "string",
+    ),
+};
+
+/** Accessor indirection for `property.<key>` fields — the map above
+ * can't enumerate user keys, so evaluation resolves them dynamically. */
+export const calendarEventAccessorFor = (
+  field: string,
+): ((e: ExternalCalendarEvent) => unknown) | undefined => {
+  if (field.startsWith("property.")) {
+    const key = field.slice("property.".length);
+    return (e) => e.properties?.[key];
+  }
+  return calendarEventAccessors[field];
+};
+
+/** Window-overlap filter over the canonical vocabulary: events ending
+ * after `from` AND starting before `to`. Both bounds are exclusive —
+ * matching Google's timeMin/timeMax exactly, so providers that push the
+ * range natively and adapters evaluating locally return the same set.
+ * This is the shape date-range pickers should produce. */
+export const overlapWindowFilter = (from: Date, to: Date): FilterAnd => ({
+  op: "and",
+  args: [
+    { op: "gt", field: "endsAt", value: from.toISOString() },
+    { op: "lt", field: "startsAt", value: to.toISOString() },
+  ],
+});
+
+/** Shared dynamic accessor object — stateless, so one instance serves
+ * every evaluation; property lookups resolve through the canonical map
+ * plus the `property.<key>` indirection. */
+const dynamicEventAccessors: FilterAccessors<ExternalCalendarEvent> = new Proxy(
+  {} as FilterAccessors<ExternalCalendarEvent>,
+  {
+    // String() normalizes symbol/number keys to a lookup that misses —
+    // only string field names can resolve an accessor.
+    get: (_target, prop) => calendarEventAccessorFor(String(prop)),
+  },
+);
+
+/** Evaluate a filter against one event using the canonical vocabulary,
+ * including dynamic `property.<key>` fields. */
+export const evaluateEventFilter = (expr: FilterExpr, event: ExternalCalendarEvent): boolean =>
+  evaluateFilter(expr, event, dynamicEventAccessors);
+
+/** A calendar collection exposed by a connected provider account. */
+export interface ExternalCalendarInfo {
+  readonly id: string;
+  readonly name: string;
+  readonly primary?: boolean;
+  readonly readOnly?: boolean;
 }
 
 /** A provider call failed — network, auth, or quota. Callers may retry. */
@@ -83,7 +210,13 @@ export interface CalendarWatchNotification {
 export interface ExternalCalendar {
   /** Adapter's provider id — an opaque key, never a hardcoded literal here. */
   readonly provider: string;
-  listEvents(calendarId: string): Promise<readonly ExternalCalendarEvent[]>;
+  /** Calendars visible to the connected account; absent for adapters that
+   * only support one implicitly configured collection. */
+  listCalendars?(): Promise<readonly ExternalCalendarInfo[]>;
+  listEvents(
+    calendarId: string,
+    query?: CalendarListQuery,
+  ): Promise<readonly ExternalCalendarEvent[]>;
   createEvent(calendarId: string, draft: ExternalEventDraft): Promise<ExternalCalendarEvent>;
   /** `etag` enables conditional writes; adapters without etag support ignore it. */
   updateEvent(
@@ -108,11 +241,27 @@ export interface ExternalCalendar {
  * port; each adapter narrows it (OAuth tokens, app passwords, ...). */
 export type CalendarCredentials = Record<string, unknown>;
 
+/** OAuth operations some calendar providers expose for user-account
+ * connections. Credentials remain opaque provider-specific data; callers
+ * persist the serialized object in a secret store and pass it back to
+ * `connect`/`refresh`. */
+export interface CalendarOAuthOperations {
+  /** URL the user is redirected to in order to authorize the connection. */
+  authorizationUrl(input: { readonly state: string; readonly scopes?: readonly string[] }): string;
+  /** Exchange the redirect callback's authorization code for tokens. */
+  exchangeCode(code: string): Promise<CalendarCredentials>;
+  /** Refresh expired credentials; providers may rotate refresh tokens. */
+  refresh(credentials: CalendarCredentials): Promise<CalendarCredentials>;
+}
+
 /** Adapter factory: one per provider, registered at the edge. */
 export interface CalendarProvider {
   /** Stable provider key stored on synced rows, e.g. from the adapter
    * package — the port never enumerates valid values. */
   readonly id: string;
+  /** OAuth connection machinery when the provider supports it. Absent
+   * for credential schemes such as CalDAV app passwords. */
+  readonly oauth?: CalendarOAuthOperations;
   connect(credentials: CalendarCredentials): Promise<ExternalCalendar>;
 }
 
@@ -193,7 +342,16 @@ export const makeMemoryCalendarProvider = (
       };
       return {
         provider,
-        listEvents: async (calendarId) => [...calendar(calendarId).values()],
+        listEvents: async (calendarId, query) =>
+          [...calendar(calendarId).values()].filter((event) => {
+            const start = event.startsAt.getTime();
+            const end = event.endsAt.getTime();
+            if (query?.from !== undefined && end < query.from.getTime()) return false;
+            if (query?.to !== undefined && start >= query.to.getTime()) return false;
+            if (query?.filter !== undefined && !evaluateEventFilter(query.filter, event))
+              return false;
+            return true;
+          }),
         createEvent: async (calendarId, draft) => {
           const event: ExternalCalendarEvent = {
             ...draft,
