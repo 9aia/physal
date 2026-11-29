@@ -8,4 +8,6 @@
 // src/schema.ts modules — add `export * from "../<pkg>/src/schema.ts"`
 // lines here as they land, or let consumers compose their own schema
 // map and pass it to drizzle directly.
-export {};
+export * from "../../jobs-port/src/schema.ts";
+export * from "../../outbox/src/schema.ts";
+export * from "../../scheduler-port/src/schema.ts";

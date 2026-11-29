@@ -40,6 +40,15 @@
         "vite": "^7.0.0",
       },
     },
+    "packages/arch-lint": {
+      "name": "@physal/arch-lint",
+      "version": "0.1.0",
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vite-plus": "1.5.1",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/authz": {
       "name": "@physal/authz",
       "version": "0.1.0",
@@ -102,6 +111,33 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/db-sqlite": {
+      "name": "@physal/db-sqlite",
+      "version": "0.1.0",
+      "dependencies": {
+        "better-sqlite3": "^13.0.3",
+      },
+      "devDependencies": {
+        "@types/better-sqlite3": "^9.6.0",
+        "@types/node": "^22.10.2",
+        "drizzle-orm": "^0.45.1",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/db-testing": {
+      "name": "@physal/db-testing",
+      "version": "0.1.0",
+      "dependencies": {
+        "better-sqlite3": "^13.0.3",
+      },
+      "devDependencies": {
+        "@types/better-sqlite3": "^9.6.0",
+        "@types/node": "^22.10.2",
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/dsl": {
       "name": "@physal/dsl",
       "version": "0.1.0",
@@ -117,6 +153,30 @@
         "effect": "4.1.2",
       },
       "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/jobs-port": {
+      "name": "@physal/jobs-port",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/jobs-transport-redis": {
+      "name": "@physal/jobs-transport-redis",
+      "version": "0.1.0",
+      "dependencies": {
+        "redis": "6.3.1",
+      },
+      "devDependencies": {
+        "@types/node": "^22.10.2",
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
       },
@@ -143,6 +203,18 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/outbox": {
+      "name": "@physal/outbox",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.1",
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/pubsub-port": {
       "name": "@physal/pubsub-port",
       "version": "0.1.0",
@@ -151,9 +223,40 @@
         "vitest": "5.1.0",
       },
     },
+    "packages/pubsub-transport-redis": {
+      "name": "@physal/pubsub-transport-redis",
+      "version": "0.1.0",
+      "dependencies": {
+        "redis": "6.3.1",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
     "packages/queues-port": {
       "name": "@physal/queues-port",
       "version": "0.1.0",
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/scheduler-do": {
+      "name": "@physal/scheduler-do",
+      "version": "0.1.0",
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/scheduler-port": {
+      "name": "@physal/scheduler-port",
+      "version": "0.1.0",
+      "dependencies": {
+        "croner": "^9.0.0",
+        "drizzle-orm": "^0.45.1",
+      },
       "devDependencies": {
         "typescript": "^6.0.2",
         "vitest": "5.1.0",
@@ -171,6 +274,18 @@
       "name": "@physal/statemachine",
       "version": "0.1.0",
       "dependencies": {
+        "effect": "4.1.2",
+      },
+      "devDependencies": {
+        "typescript": "^6.0.2",
+        "vitest": "5.1.0",
+      },
+    },
+    "packages/tenant": {
+      "name": "@physal/tenant",
+      "version": "0.1.0",
+      "dependencies": {
+        "drizzle-orm": "^0.45.1",
         "effect": "4.1.2",
       },
       "devDependencies": {
@@ -360,6 +475,8 @@
 
     "@oxlint/plugins": ["@oxlint/plugins@1.91.0", "", {}, "sha512-Fh+SOBxMu7/pbSk84WG4BN6npcxxlF4jWNQJ+S4IUNyvSVeQwOVTFQMD/Dx2EqBQ1lVeCADcJ+0rzT1BKQ9cUA=="],
 
+    "@physal/arch-lint": ["@physal/arch-lint@workspace:packages/arch-lint"],
+
     "@physal/authz": ["@physal/authz@workspace:packages/authz"],
 
     "@physal/cli": ["@physal/cli@workspace:apps/cli"],
@@ -374,17 +491,33 @@
 
     "@physal/db": ["@physal/db@workspace:packages/db"],
 
+    "@physal/db-sqlite": ["@physal/db-sqlite@workspace:packages/db-sqlite"],
+
+    "@physal/db-testing": ["@physal/db-testing@workspace:packages/db-testing"],
+
     "@physal/dsl": ["@physal/dsl@workspace:packages/dsl"],
 
     "@physal/i18n": ["@physal/i18n@workspace:packages/i18n"],
+
+    "@physal/jobs-port": ["@physal/jobs-port@workspace:packages/jobs-port"],
+
+    "@physal/jobs-transport-redis": ["@physal/jobs-transport-redis@workspace:packages/jobs-transport-redis"],
 
     "@physal/json-schema": ["@physal/json-schema@workspace:packages/json-schema"],
 
     "@physal/media": ["@physal/media@workspace:packages/media"],
 
+    "@physal/outbox": ["@physal/outbox@workspace:packages/outbox"],
+
     "@physal/pubsub-port": ["@physal/pubsub-port@workspace:packages/pubsub-port"],
 
+    "@physal/pubsub-transport-redis": ["@physal/pubsub-transport-redis@workspace:packages/pubsub-transport-redis"],
+
     "@physal/queues-port": ["@physal/queues-port@workspace:packages/queues-port"],
+
+    "@physal/scheduler-do": ["@physal/scheduler-do@workspace:packages/scheduler-do"],
+
+    "@physal/scheduler-port": ["@physal/scheduler-port@workspace:packages/scheduler-port"],
 
     "@physal/seed": ["@physal/seed@workspace:packages/seed"],
 
@@ -392,11 +525,23 @@
 
     "@physal/storybook": ["@physal/storybook@workspace:apps/storybook"],
 
+    "@physal/tenant": ["@physal/tenant@workspace:packages/tenant"],
+
     "@physal/vite": ["@physal/vite@workspace:packages/vite"],
 
     "@physal/web-harness": ["@physal/web-harness@workspace:apps/web"],
 
     "@polka/url": ["@polka/url@1.0.0-next.29", "", {}, "sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww=="],
+
+    "@redis/bloom": ["@redis/bloom@6.3.1", "", { "peerDependencies": { "@redis/client": "^6.3.1" } }, "sha512-dpF9j2yJDoPzSCaZn0MSB3xzmnXQVJeTSAWJcQVcgbmluwhpFeemmII0cF1t+WYfoVS+shEFq79+MmUItgzJLg=="],
+
+    "@redis/client": ["@redis/client@6.3.1", "", { "peerDependencies": { "@node-rs/xxhash": "^1.1.0", "@opentelemetry/api": ">=1 <2" }, "optionalPeers": ["@node-rs/xxhash", "@opentelemetry/api"] }, "sha512-masbfVKULdoAofwddepZxRhWa4w6zvBHn6TRn90TRPrRkVIlGCur3pFqwWaCbMxtYI9twepkz63e/T/tEH8GjA=="],
+
+    "@redis/json": ["@redis/json@6.3.1", "", { "peerDependencies": { "@redis/client": "^6.3.1" } }, "sha512-fMz4kUwJzEftcU9EMaqsjZcUwzpTQLOYRqhQsAD6uKvZWeamblK13ZhgO5SzVSZVk31jmwLeTRpU5GAl5egfUw=="],
+
+    "@redis/search": ["@redis/search@6.3.1", "", { "peerDependencies": { "@redis/client": "^6.3.1" } }, "sha512-T67pvPUpW82VrZLvihO8O2DFMC7eY2oMAzMzapCbiPZn7mdWqHMEIlohYim12gIawT5kn6qT/Cvmm4WulKB+kQ=="],
+
+    "@redis/time-series": ["@redis/time-series@6.3.1", "", { "peerDependencies": { "@redis/client": "^6.3.1" } }, "sha512-MNDgrm+i63M/1a+XA+HcDsScwt4uBh/fGGJ84swTQZTFK5K5wMmxdlTRa4ZgmNJzjxMaszW/ipPScMUGV3aAMg=="],
 
     "@rollup/rollup-android-arm-eabi": ["@rollup/rollup-android-arm-eabi@4.68.9", "", { "os": "android", "cpu": "arm" }, "sha512-Z1hkXtnYKf3sHDD8F2Ll7g9ZGwgAdVNThyz3KiTGSWkjKgYPz/a3TEPoR7ZXE9YlLvbpaO8g+3zisGbU40WQsg=="],
 
@@ -540,6 +685,8 @@
 
     "convert-source-map": ["convert-source-map@2.0.0", "", {}, "sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg=="],
 
+    "croner": ["croner@9.1.0", "", {}, "sha512-p9nwwR4qyT5W996vBZhdvBCnMhicY5ytZkR4D1Xj0wuTDEiMnjwR57Q3RXYY/s0EpX6Ay3vgIcfaR+ewGHsi+g=="],
+
     "dequal": ["dequal@2.0.3", "", {}, "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA=="],
 
     "detect-libc": ["detect-libc@2.1.2", "", {}, "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ=="],
@@ -627,6 +774,8 @@
     "pretty-format": ["pretty-format@27.5.1", "", { "dependencies": { "ansi-regex": "^5.0.1", "ansi-styles": "^5.0.0", "react-is": "^17.0.1" } }, "sha512-Qb1gy5OrP5+zDf2Bvnzdl3jsTf1qXVMazbvCoKhtKqVs4/YK4ozX4gKQJJVyNe+cajNPn0KoC0MC3FUmaHWEmQ=="],
 
     "react-is": ["react-is@17.0.2", "", {}, "sha512-w2GsyukL62IJnlaff/nRegPQR94C/XXamvMWmSHRJ4y7Ts/4ocGRmTHvOs8PSE6pB3dWOrD/nueuU5sduBsQ4w=="],
+
+    "redis": ["redis@6.3.1", "", { "dependencies": { "@redis/bloom": "6.3.1", "@redis/client": "6.3.1", "@redis/json": "6.3.1", "@redis/search": "6.3.1", "@redis/time-series": "6.3.1" } }, "sha512-mV96ZKxQ4CGn3SyEGaY0Lb9YA443mdVey3c+mdr0NAUaBxiOZGoYCWX8PoM55kictSOmxlJRtZJxIsmZm3jL+w=="],
 
     "resolve-pkg-maps": ["resolve-pkg-maps@1.0.0", "", {}, "sha512-seS2Tj26TBVOC2NIc2rOe2y2ZO7efxITtLZcGSOnHHNOQ7CkiUBfw0Iw2ck6xkIhPwLhKNLS8BO+hEpngQlqzw=="],
 
