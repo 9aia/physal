@@ -40,6 +40,18 @@ export interface PhysalConfig {
    * Output directory for generated files. Default `.physal/`.
    */
   outDir?: string;
+
+  /**
+   * Extra packages that contribute drizzle tables to the generated
+   * schema aggregate but are NOT registry plugins — infra ports and
+   * adapters (e.g. `"@physal/framework/outbox"`,
+   * `"@physal/framework/jobs-port"`) whose tables plugins depend on.
+   * Same specifier forms as `plugins`; each must expose a
+   * `<pkg>/schema` subpath export (or a sibling `src/schema.ts` for
+   * local paths). Table declarations are only aggregated from modules
+   * that actually call sqliteTable/tenantTable/pgTable.
+   */
+  schemaPackages?: string[];
 }
 
 export function definePhysalConfig(config: PhysalConfig): PhysalConfig {

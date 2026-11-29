@@ -15,10 +15,11 @@
     "./font-metrics": "./src/font-metrics.ts",
     "./head": "./src/head.ts",
     "./i18n": "./src/i18n.ts",
+    "./jobs": "./src/jobs.ts",
     "./palette": "./src/palette.ts",
+    "./schema": "./src/schema.ts",
     "./types": "./src/types.ts",
-    "./views": "./src/views/index.ts",
-    "./jobs": "./src/jobs.ts"
+    "./views": "./src/views/index.ts"
   },
   "scripts": {
     "test": "vp test run"

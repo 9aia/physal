@@ -1,4 +1,11 @@
-import { existsSync, lstatSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 
 import type { PhysalConfig } from "../../config/src/index.ts";
@@ -131,9 +138,105 @@ export function emitCompositionGen(config: PhysalConfig, root: string): EmitResu
   return { files };
 }
 
+/**
+ * Emit the drizzle schema aggregate — `.physal/db-schema.gen.ts`.
+ *
+ * Selective counterpart of physal's static `packages/db/src/schema.ts`
+ * barrel: only the schema modules of the configured plugins (plus
+ * `schemaPackages` extras) are re-exported, so unused plugins never
+ * land tables in the consumer's database.
+ *
+ * Specifier → module resolution:
+ *   "@physal/framework/<pkg>" → `@physal/framework/<pkg>/schema`
+ *     (subpath export; file probed under node_modules/ then
+ *     packages/<pkg>/src/schema.ts for in-repo runs)
+ *   "./plugins/x/src/index.ts" → sibling `schema.ts`, emitted as a
+ *     path relative to the out dir
+ *   any other specifier → `<dir>/src/schema.ts` beside it
+ *
+ * A module is aggregated only when it declares tables
+ * (sqliteTable/tenantTable/pgTable outside comments) — parity with
+ * ktbhealth/product's tools/gen-db-schema.mjs.
+ */
+const TABLE_DECL_RE = /\b(?:sqliteTable|tenantTable|pgTable)\s*\(\s*["'`]/;
+const stripComments = (src: string): string =>
+  src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/[^\n]*/g, "$1");
+
+interface SchemaHit {
+  /** Specifier emitted into the generated file. */
+  specifier: string;
+  /** Absolute path of the schema module (for the table-decl probe). */
+  file: string;
+}
+
+function schemaCandidates(
+  spec: string,
+  root: string,
+  outDirAbs: string,
+): { specifier: string; file: string }[] {
+  const fw = spec.match(/^@physal\/framework\/([^/]+)$/);
+  if (fw) {
+    const pkg = fw[1]!;
+    const files = [
+      join(root, "node_modules/@physal/framework/packages", pkg, "src/schema.ts"),
+      join(root, "packages", pkg, "src/schema.ts"),
+    ];
+    return files.map((file) => ({ specifier: `@physal/framework/${pkg}/schema`, file }));
+  }
+  if (spec.startsWith(".")) {
+    const abs = resolve(root, spec);
+    const schemaFile = join(dirname(abs), "schema.ts");
+    if (abs.endsWith("index.ts")) {
+      const rel = relative(outDirAbs, schemaFile).split("\\").join("/");
+      return [{ specifier: rel.startsWith(".") ? rel : `./${rel}`, file: schemaFile }];
+    }
+    return [{ specifier: spec, file: schemaFile }];
+  }
+  return [];
+}
+
+export function emitDbSchemaGen(config: PhysalConfig, root: string): EmitResult {
+  const files: string[] = [];
+  const rel = outFile(config, "db-schema.gen.ts");
+  const outDirAbs = resolve(root, config.outDir ?? ".physal");
+  const processed = new Set<string>();
+  const hits: SchemaHit[] = [];
+
+  const specs = [
+    ...resolvePlugins(config, root).map((p) => p.specifier),
+    ...(config.schemaPackages ?? []),
+  ];
+  for (const spec of specs) {
+    const normalized = normalizePluginSpecifier(spec);
+    if (processed.has(normalized)) continue;
+    processed.add(normalized);
+    for (const cand of schemaCandidates(normalized, root, outDirAbs)) {
+      if (!existsSync(cand.file)) continue;
+      if (!TABLE_DECL_RE.test(stripComments(readFileSync(cand.file, "utf8")))) break;
+      hits.push(cand);
+      break;
+    }
+  }
+
+  const deduped = [...new Map(hits.map((h) => [h.specifier, h])).values()];
+  deduped.sort((a, b) => a.specifier.localeCompare(b.specifier));
+  const body = deduped.map((h) => `export * from ${JSON.stringify(h.specifier)};`).join("\n");
+  write(
+    root,
+    rel,
+    `${HEADER}// Aggregates schema modules of the configured plugins + schemaPackages.\n${body}\n`,
+    files,
+  );
+  return { files };
+}
+
 /** Run every emitter. Order matters: plugins.gen.ts is the input
  *  manifest later emitters consume. */
 export function emitAll(config: PhysalConfig, root: string): EmitResult {
-  const files = [...emitPluginsGen(config, root).files, ...emitCompositionGen(config, root).files];
+  const files = [
+    ...emitPluginsGen(config, root).files,
+    ...emitCompositionGen(config, root).files,
+    ...emitDbSchemaGen(config, root).files,
+  ];
   return { files };
 }

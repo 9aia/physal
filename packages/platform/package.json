@@ -9,13 +9,14 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./client": "./src/client.ts",
-    "./plugin-states": "./src/plugin-states.ts",
-    "./element-kinds": "./src/element-kinds.ts",
-    "./routes": "./src/routes.ts",
     "./capabilities": "./src/capabilities.ts",
+    "./client": "./src/client.ts",
+    "./element-kinds": "./src/element-kinds.ts",
     "./keywords": "./src/keywords.ts",
-    "./middleware": "./src/middleware.ts"
+    "./middleware": "./src/middleware.ts",
+    "./plugin-states": "./src/plugin-states.ts",
+    "./routes": "./src/routes.ts",
+    "./schema": "./src/schema.ts"
   },
   "scripts": {
     "test": "vp test run"
