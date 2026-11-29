@@ -8,6 +8,13 @@
       "when": 1795931692278,
       "tag": "0000_exotic_clint_barton",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795932003735,
+      "tag": "0001_slim_fallen_one",
+      "breakpoints": true
     }
   ]
 }
