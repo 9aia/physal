@@ -1,0 +1,18 @@
+{
+  "./ui/components/*": [
+    "./packages/ui/react/src/components/*.tsx",
+    "./packages/ui/react/src/components/*.ts"
+  ],
+  "./ui/lib/*": ["./packages/ui/react/src/lib/*.ts", "./packages/ui/react/src/lib/*.tsx"],
+  "./ui/hooks/*": ["./packages/ui/react/src/hooks/*.ts", "./packages/ui/react/src/hooks/*.tsx"],
+  "./ui/react": "./packages/ui/react/src/index.ts",
+  "./ui/vue": "./packages/ui/vue/src/index.ts",
+  "./ui/vue/styles.css": "./packages/ui/vue/src/styles.css",
+  "./ui/styles/globals.css": "./packages/ui/tailwind/src/globals.css",
+  "./ui/tailwind/globals.css": "./packages/ui/tailwind/src/globals.css",
+  "./ui/tokens.css": "./packages/ui/tailwind/src/generated/tokens.css",
+  "./ui/tokens.ts": "./packages/ui/tailwind/src/generated/tokens.ts",
+  "./ui/tokens.json": "./packages/ui/tailwind/tokens/tokens.json",
+  "./ui/tokens": "./packages/ui/tailwind/src/generated/tokens.ts",
+  "./ui/brand/*": "./packages/ui/brand/assets/*"
+}

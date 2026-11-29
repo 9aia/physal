@@ -11,7 +11,7 @@
  *   bun scripts/gen-exports.mjs          # print planned exports
  *   bun scripts/gen-exports.mjs --apply  # write package.json
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -45,11 +45,24 @@ for (const dir of dirs) {
     entries[`./${dir}${key.replace(/^\./, "")}`] =
       `./packages/${dir}/${target.replace(/^\.\//, "")}`;
   }
+  // Optional packages/<dir>/physal.exports.json — a JSON object of
+  // EXTRA root-level export entries (subpath → target or [targets])
+  // for packages whose layout doesn't fit the src/index.ts convention
+  // (e.g. packages/ui, which mirrors a multi-package design system).
+  const extraPath = join(PACKAGES_DIR, dir, "physal.exports.json");
+  if (existsSync(extraPath)) {
+    const extra = JSON.parse(readFileSync(extraPath, "utf8"));
+    for (const [key, target] of Object.entries(extra)) {
+      if (typeof target !== "string" && !Array.isArray(target)) continue;
+      entries[key] = target;
+    }
+  }
 }
 
 const pkg = JSON.parse(readFileSync(PKG_JSON, "utf8"));
 const current = pkg.exports ?? {};
-const missing = Object.entries(entries).filter(([k, v]) => current[k] !== v);
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const missing = Object.entries(entries).filter(([k, v]) => !same(current[k], v));
 const extra = Object.keys(current).filter((k) => !(k in entries));
 
 console.log(`${dirs.length} packages scanned`);

@@ -1,0 +1,14 @@
+{
+  "name": "@physal/ui-brand",
+  "version": "0.4.2",
+  "private": true,
+  "description": "KTB Health brand assets (logo, Meet backgrounds) and the script that generates them",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/geist": "^5.3.0",
+    "opentype.js": "^2.0.0"
+  }
+}

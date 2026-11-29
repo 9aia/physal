@@ -1,0 +1,28 @@
+{
+  "name": "@physal/ui-tailwind",
+  "version": "0.4.2",
+  "private": true,
+  "files": [
+    "src",
+    "tokens"
+  ],
+  "type": "module",
+  "exports": {
+    "./globals.css": "./src/globals.css",
+    "./tokens.css": "./src/generated/tokens.css",
+    "./tokens.ts": "./src/generated/tokens.ts",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "scripts": {
+    "build:tokens": "bun run scripts/css-to-dtcg.ts && bunx tz build --no-lint"
+  },
+  "dependencies": {
+    "shadcn": "^4.23.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@terrazzo/cli": "^2.10.0",
+    "@terrazzo/plugin-css": "^2.10.0"
+  }
+}

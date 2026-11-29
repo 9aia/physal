@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@physal/framework/ui": ["./src/index.ts"],
+      "@physal/framework/ui/react": ["./react/src/index.ts"],
+      "@physal/framework/ui/vue": ["./vue/src/index.ts"],
+      "@physal/framework/ui/components/*": ["./react/src/components/*"],
+      "@physal/framework/ui/lib/*": ["./react/src/lib/*"],
+      "@physal/framework/ui/hooks/*": ["./react/src/hooks/*"],
+      "@physal/framework/ui/styles/globals.css": ["./tailwind/src/globals.css"],
+      "@physal/framework/ui/tailwind/globals.css": ["./tailwind/src/globals.css"],
+      "@physal/framework/ui/tokens.css": ["./tailwind/src/generated/tokens.css"],
+      "@physal/framework/ui/tokens.ts": ["./tailwind/src/generated/tokens.ts"],
+      "@physal/framework/ui/tokens.json": ["./tailwind/tokens/tokens.json"],
+      "@physal/framework/ui/tokens": ["./tailwind/src/generated/tokens.ts"],
+      "@physal/framework/ui/brand/*": ["./brand/assets/*"]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "react/src/**/*.ts",
+    "react/src/**/*.tsx",
+    "tailwind/**/*.ts",
+    "brand/**/*.ts"
+  ]
+}

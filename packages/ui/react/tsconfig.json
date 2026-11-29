@@ -1,0 +1,15 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "paths": {
+      "@physal/framework/ui": ["./src/index.ts"],
+      "@physal/framework/ui/components/*": ["./src/components/*"],
+      "@physal/framework/ui/lib/*": ["./src/lib/*"],
+      "@physal/framework/ui/hooks/*": ["./src/hooks/*"]
+    },
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

@@ -1,0 +1,58 @@
+import { type ReactNode, useEffect, useRef } from "react";
+
+/**
+ * Modal confirmation popup on the native <dialog> (focus trap, Esc,
+ * backdrop). `onClose` fires for every way of closing it.
+ */
+export function Dialog({
+  open,
+  onClose,
+  tone = "success",
+  title,
+  children,
+  actions,
+}: {
+  open: boolean;
+  onClose: () => void;
+  tone?: "success" | "error";
+  title: string;
+  children?: ReactNode;
+  actions?: ReactNode;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+
+  return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: keyboard users close with Esc (native <dialog>); backdrop click is mouse-only sugar
+    <dialog
+      ref={ref}
+      onClose={onClose}
+      onClick={(e) => {
+        // click on the backdrop (the dialog element itself) closes it
+        if (e.target === ref.current) onClose();
+      }}
+      className="m-auto w-[min(92vw,26rem)] rounded-2xl border border-border bg-popover p-0 text-popover-foreground shadow-2xl backdrop:bg-overlay/40 backdrop:backdrop-blur-[2px]"
+    >
+      <div className="p-6">
+        <div
+          className={`flex size-11 items-center justify-center rounded-full text-xl font-bold ${
+            tone === "success" ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive"
+          }`}
+        >
+          {tone === "success" ? "✓" : "!"}
+        </div>
+        <h2 className="mt-4 text-lg font-semibold tracking-tight">{title}</h2>
+        <div className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{children}</div>
+      </div>
+      <div className="flex flex-wrap justify-end gap-2 rounded-b-2xl border-t border-border bg-muted px-6 py-3">
+        {actions}
+      </div>
+    </dialog>
+  );
+}

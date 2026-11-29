@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-nova",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "../../tailwind/src/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@physal/framework/ui/components",
+    "utils": "@physal/framework/ui/lib/utils",
+    "hooks": "@physal/framework/ui/hooks",
+    "lib": "@physal/framework/ui/lib",
+    "ui": "@physal/framework/ui/components"
+  }
+}
