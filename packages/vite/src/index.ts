@@ -1,6 +1,6 @@
 import { join, resolve } from "node:path";
 
-import { emitAll } from "../../codegen/src/index.ts";
+import { emitAll, resolvePlugins } from "../../codegen/src/index.ts";
 import { loadPhysalConfig, type PhysalConfig } from "../../config/src/index.ts";
 import type { Plugin, UserConfig } from "vite";
 
@@ -62,7 +62,7 @@ export function physal(options: PhysalPluginOptions = {}): Plugin[] {
         const cfg = await load();
         switch (name) {
           case "plugins":
-            return `export default ${JSON.stringify(cfg.plugins)};`;
+            return `export const physalPlugins = ${JSON.stringify(resolvePlugins(cfg, root))};\nexport default physalPlugins;`;
           case "composition":
             return `export default ${JSON.stringify({
               drivers: cfg.drivers,
